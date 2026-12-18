@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>梅尔·拉德 | 角色档案 · 莫尔菲欧大陆™</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei",sans-serif;color:#e8e8e8;min-height:100vh;background:radial-gradient(circle at 10% 90%,rgba(80,110,140,.25),transparent 45%),linear-gradient(135deg,#050507 0%,#0a0c10 55%,#11151c 100%);position:relative;overflow-x:hidden}
+  body::before{content:"";position:fixed;left:-40px;bottom:-40px;width:420px;height:420px;opacity:.22;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z' fill='none' stroke='%2399b3cc' stroke-width='1.2'/%3E%3Cpath d='M28 64 L56 80 L56 112 L28 128 L0 112 L0 80 Z' fill='none' stroke='%2399b3cc' stroke-width='1.2'/%3E%3C/svg%3E")}
+  header{text-align:center;padding:34px 20px 12px;position:relative;z-index:2}
+  header h1{font-size:30px;letter-spacing:4px;color:#fff;text-shadow:0 0 14px rgba(140,190,255,.35)}
+  header h1 span{font-size:14px;vertical-align:super;opacity:.8}
+  .lang-box{position:absolute;right:22px;top:26px;font-size:12px;color:#9fb0c3}
+  .lang-box select{margin-left:6px;background:#10141b;color:#d8e2ee;border:1px solid rgba(255,255,255,.18);border-radius:4px;padding:3px 6px;font-size:12px}
+  nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:18px 16px;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.02);position:relative;z-index:99;overflow:visible}
+  .nav-item{position:relative}
+  .nav-btn{display:inline-block;padding:8px 14px;color:#d8e2ee;text-decoration:none;font-size:14px;border:1px solid rgba(255,255,255,.14);border-radius:4px;background:rgba(0,0,0,.35);cursor:pointer;transition:.2s}
+  .nav-btn:hover{color:#fff;border-color:rgba(140,190,255,.6);box-shadow:0 0 10px rgba(140,190,255,.25)}
+  .dropdown{display:none;position:absolute;left:0;top:100%;min-width:160px;margin-top:6px;background:#10141b;border:1px solid rgba(255,255,255,.16);border-radius:4px;z-index:999;overflow:hidden}
+  .dropdown a{display:block;padding:9px 12px;font-size:13px;color:#c7d3e0;text-decoration:none}
+  .dropdown a:hover{background:rgba(140,190,255,.12);color:#fff}
+  .nav-item:hover .dropdown,.nav-item:focus-within .dropdown{display:block}
+  main{max-width:860px;margin:0 auto;padding:36px 22px 80px;position:relative;z-index:2}
+  .back-link{display:inline-block;margin-bottom:16px;color:#9fc7ff;text-decoration:none;font-size:14px}
+  .back-link:hover{text-decoration:underline}
+  .profile-top{display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding:22px;border:1px solid rgba(255,215,120,.4);background:rgba(255,215,120,.06);border-radius:12px;margin-bottom:24px}
+  .profile-img{width:150px;height:165px;flex:none;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:#d4c49d;border:1px solid rgba(255,215,120,.45);background:rgba(0,0,0,.35);border-radius:10px;overflow:hidden}
+  .profile-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .profile-head{flex:1;min-width:220px}
+  .profile-head h2{font-size:28px;color:#fff;margin-bottom:6px;letter-spacing:2px}
+  .profile-head .sub{color:#ffe49e;font-size:14px;margin-bottom:12px}
+  .meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;font-size:13.5px;color:#d4dde8;line-height:1.7}
+  .meta-grid span strong{color:#fff}
+  .block{padding:22px 24px;margin-bottom:22px;border:1px solid rgba(140,190,255,.22);background:rgba(255,255,255,.03);border-radius:10px}
+  .block h3{font-size:18px;color:#9fc7ff;margin-bottom:12px;border-left:3px solid rgba(140,190,255,.7);padding-left:10px}
+  .block.gold{border-color:rgba(255,215,120,.38);background:rgba(255,215,120,.05)}
+  .block.gold h3{color:#ffe49e;border-left-color:#ffe49e}
+  .block p{font-size:14.5px;line-height:1.95;color:#dce5ef;text-indent:2em;margin-bottom:12px}
+  .block p:last-child{margin-bottom:0}
+  .spoiler{margin-top:24px;border:1px solid rgba(255,110,110,.45);background:rgba(120,20,20,.12);border-radius:10px;padding:16px 20px}
+  .spoiler summary{cursor:pointer;color:#ffadad;font-weight:bold;font-size:15px;outline:none}
+  .spoiler[open] summary{margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid rgba(255,110,110,.25)}
+  .spoiler p{font-size:14.5px;line-height:1.95;color:#f0dada;text-indent:2em;margin-bottom:10px}
+  footer{text-align:center;padding:24px 16px 40px;font-size:12px;color:#6f7f91;border-top:1px solid rgba(255,255,255,.08)}
+  @media(max-width:600px){.lang-box{position:static;text-align:right;margin-bottom:8px}.profile-top{padding:16px}.profile-img{width:120px;height:132px}.block,.spoiler{padding:18px 16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="lang-box">Language: <select><option>中文（简体）</option><option>English (Coming Soon)</option></select></div>
+  <h1>莫尔菲欧大陆<span>™</span></h1>
+</header>
+<nav>
+  <div class="nav-item"><a class="nav-btn" href="index.html">首页</a></div>
+  <div class="nav-item"><a class="nav-btn" href="news.html">官方新闻</a></div>
+  <div class="nav-item"><a class="nav-btn" href="studio.html">工作室</a></div>
+  <div class="nav-item">
+    <span class="nav-btn">内容资料 ▾</span>
+    <div class="dropdown">
+      <a href="characters.html">角色</a>
+      <a href="lore.html">背景</a>
+      <a href="#">设定</a>
+    </div>
+  </div>
+  <div class="nav-item">
+    <span class="nav-btn">官方漫画 ▾</span>
+    <div class="dropdown">
+      <a href="#">《金色的牢笼》</a>
+      <a href="#">《魔天战争》</a>
+    </div>
+  </div>
+  <div class="nav-item"><a class="nav-btn" href="#">二创/粉丝同人集</a></div>
+</nav>
+<main>
+  <a class="back-link" href="org-302.html">← 返回302组织</a>
+
+  <div class="profile-top">
+    <div class="profile-img">[ 梅尔·拉德图片 .jpg ]</div>
+    <div class="profile-head">
+      <h2>梅尔·拉德</h2>
+      <div class="sub">Mel Lade ｜ 代号：“博士” / Dr.M</div>
+      <div class="meta-grid">
+        <span><strong>年龄：</strong>【未知 / 不愿透露】</span>
+        <span><strong>性别：</strong>男</span>
+        <span><strong>阵营：</strong>兵家 / 302组织 / 302最高指挥官 / 302创始人</span>
+        <span><strong>武器：</strong>短剑、长剑、飞刀</span>
+        <span><strong>特征：</strong>穿着白大褂，戴着一副眼镜——然而，他戴眼镜只是为了装帅……</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="block gold">
+    <h3>特殊能力 · “诸黄昏晓”</h3>
+    <p>博士“超进化”自己，变成一个散发着金色光芒、被金色外壳包裹着的人物；在他的头后，还会有着一个特殊的圆形光环。并且在这个状态下，被他杀死的人会像棱镜一样结晶，随后骤然爆裂开……</p>
+    <p>这个状态需要消耗大量的精力与魔力。如果开启的时间过长，在状态结束后甚至会进入昏迷状态；苏醒过后也会感到乏力，并且身体素质会远比之前有所下降……</p>
+  </div>
+
+  <div class="block">
+    <h3>背景故事 · 反抗与创建302</h3>
+    <p>博士是在南北战争之前出生的。他出生之时，正好就是黎明组织来到莫尔菲欧大陆的时间。那时的黎明组织因为另一个大陆上即将灭亡，为留火种而来到了这个大陆，但他们这样也搞得有点像殖民侵略……他们在刚来到这个大陆、为了自己的一片天地干出了很多坏事。然而，这也是为什么到现在为止，所有人都不认可并讨厌黎明组织的原因——即便黎明组织早已悔改……</p>
+    <p>在那时的博士见证了很多惨无人道的行为，他的父母甚至差点死亡，但他的父亲还是因为苦力工而被抓走。在博士成年后，他在毕业典礼上发表了一次有着非常深远意义的演讲。他表示，自己将会把这帮外来入侵者驱逐出去，还莫尔菲欧大陆一片安宁，并带着兵家走向复兴。很多志同道合的人跟着他干了起来，于是乎没多久，他们就成立了一个反抗组织——“302组织”。</p>
+    <p>因为黎明组织等多方面的原因，兵家家长无奈只好将302列为兵家的一份子，并让它管理自己的地区。而302就是黎明组织当中的一个反抗组织。没过多久，他们就组织起了人手，对着黎明组织发动了一起大规模的袭击，转战黎明组织的控制区域“三大板块”。</p>
+    <p>再后来，黎明组织内部出现了一起震惊整个大陆的事：因为反战意识的提高，黎明组织内部的一部分人也组织起来，对他们的首领进行了刺杀并成功。新上任的首领比之前的好了太多，两大组织立刻和解，并一块掌控这个区域的安全，直到南北战争爆发……</p>
+    <p>在南北战争中，如果黎明组织和302组织称自己死亡人数为二，那么没有任何一个组织敢称第一。两大组织在南北战争中做出了非常多的贡献，黎明组织甚至当时差点面临着灭门的威胁……然而，这也大大巩固和加强了两个组织之间的合作与关系。在南北战争的中期，两大组织就已经结成联盟，变成了一个牢不可破的“新组织”。</p>
+    <p>而在南北战争中，博士他也收养了一个人……那就是阿幸。但博士为了组织等方面很少照顾阿幸，以至于阿幸被抓走了都没第一时间知道。他当时很自责。再后来又因为他的一次错误指挥导致一个部队全亡，他那时彻底崩溃。在南北战争结束后，他辞掉了自己的指挥位，转为一个博士。所有人都没有怪他，可他的心里就是无法原谅自己……他自认为自己不是一个合格的父亲，更不是一个合格的指挥官…………</p>
+  </div>
+
+  <details class="spoiler">
+    <summary>⚠️ 未公布设定 / 重大剧透（点击展开）</summary>
+    <p>另外，时空中有一扇终极之门。打开终极之门后就能看到时间之神，也就是掌管时间的神——贤。你可以从他那许愿任何关于时空影响的愿望，甚至是倒流时间后，抹除任意的时空线或人。</p>
+    <p>梅尔·拉德，其实就是贤在这个大陆上的非正式形态，是个异想体。他虽然作为时间之神，但不能回溯后直接干涉时间，不能干涉必然发生的事情；但是他可以通过改变其中的变量，诱导其中的人们去改变最终的结局。博士在有些时候总是说以自己的聪明才智预测的事情，实际上是他已经经历了无数次的轮回……</p>
+    <p>比如说第13季的主角枫，他的所有伙伴都已死。他踏上时空，就像第二季找阿幸那样，一次又一次地回溯，穿梭于各个时空，只为再次找到第二季的那个魔方，打开时空之门……（除了时空警察局和部分特殊的人，没人知道梅尔·拉德的真实身份。）</p>
+    <p>还记得时间双子吗？贤和贞……后来出了一场意外，导致贞她……而贤只能一个人孤独地跪在那，跪在血泊之中，抱着她血淋淋的尸体…………</p>
+    <p>他最一开始的目的只是为了救贞，他根本不在乎其他人。但随着每一次的时间回溯和每一次擦肩而过，贞每一次都没有被挽回，反而导致这个大陆毁灭的时间越来越快。</p>
+    <p>最终，他选择了放下。他不选择去拯救贞，而是转为了拯救这个大陆。他把自己的力量封印了一部分，变成了“梅尔·拉德”这一个普通人，以自己为变量，诱导每个人做出与之前不同的改变………</p>
+  </details>
+</main>
+<footer>© 2026 Morpheo Continent | A-Xing. All rights reserved.</footer>
+</body>
+</html>
