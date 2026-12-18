@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>阿幸（黎） | 角色档案 · 莫尔菲欧大陆™</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei",sans-serif;color:#e8e8e8;min-height:100vh;background:radial-gradient(circle at 10% 90%,rgba(80,110,140,.25),transparent 45%),linear-gradient(135deg,#050507 0%,#0a0c10 55%,#11151c 100%);position:relative;overflow-x:hidden}
+  body::before{content:"";position:fixed;left:-40px;bottom:-40px;width:420px;height:420px;opacity:.22;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z' fill='none' stroke='%2399b3cc' stroke-width='1.2'/%3E%3Cpath d='M28 64 L56 80 L56 112 L28 128 L0 112 L0 80 Z' fill='none' stroke='%2399b3cc' stroke-width='1.2'/%3E%3C/svg%3E")}
+  header{text-align:center;padding:34px 20px 12px;position:relative;z-index:2}
+  header h1{font-size:30px;letter-spacing:4px;color:#fff;text-shadow:0 0 14px rgba(140,190,255,.35)}
+  header h1 span{font-size:14px;vertical-align:super;opacity:.8}
+  .lang-box{position:absolute;right:22px;top:26px;font-size:12px;color:#9fb0c3}
+  .lang-box select{margin-left:6px;background:#10141b;color:#d8e2ee;border:1px solid rgba(255,255,255,.18);border-radius:4px;padding:3px 6px;font-size:12px}
+  nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:18px 16px;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.02);position:relative;z-index:99;overflow:visible}
+  .nav-item{position:relative}
+  .nav-btn{display:inline-block;padding:8px 14px;color:#d8e2ee;text-decoration:none;font-size:14px;border:1px solid rgba(255,255,255,.14);border-radius:4px;background:rgba(0,0,0,.35);cursor:pointer;transition:.2s}
+  .nav-btn:hover{color:#fff;border-color:rgba(140,190,255,.6);box-shadow:0 0 10px rgba(140,190,255,.25)}
+  .dropdown{display:none;position:absolute;left:0;top:100%;min-width:160px;margin-top:6px;background:#10141b;border:1px solid rgba(255,255,255,.16);border-radius:4px;z-index:999;overflow:hidden}
+  .dropdown a{display:block;padding:9px 12px;font-size:13px;color:#c7d3e0;text-decoration:none}
+  .dropdown a:hover{background:rgba(140,190,255,.12);color:#fff}
+  .nav-item:hover .dropdown,.nav-item:focus-within .dropdown{display:block}
+  main{max-width:860px;margin:0 auto;padding:36px 22px 80px;position:relative;z-index:2}
+  .back-link{display:inline-block;margin-bottom:16px;color:#9fc7ff;text-decoration:none;font-size:14px}
+  .back-link:hover{text-decoration:underline}
+  .profile-top{display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding:22px;border:1px solid rgba(255,225,140,.42);background:rgba(255,225,140,.06);border-radius:12px;margin-bottom:24px}
+  .profile-img{width:150px;height:165px;flex:none;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:#d9cfa9;border:1px solid rgba(255,225,140,.5);background:rgba(0,0,0,.35);border-radius:10px;overflow:hidden}
+  .profile-img img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+  .profile-head{flex:1;min-width:220px}
+  .profile-head h2{font-size:28px;color:#fff;margin-bottom:6px;letter-spacing:2px}
+  .profile-head .sub{color:#ffe8a3;font-size:14px;margin-bottom:12px}
+  .meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;font-size:13.5px;color:#d4dde8;line-height:1.7}
+  .meta-grid span strong{color:#fff}
+  .block{padding:22px 24px;margin-bottom:22px;border:1px solid rgba(140,190,255,.22);background:rgba(255,255,255,.03);border-radius:10px}
+  .block h3{font-size:18px;color:#9fc7ff;margin-bottom:12px;border-left:3px solid rgba(140,190,255,.7);padding-left:10px}
+  .block.gold{border-color:rgba(255,225,140,.4);background:rgba(255,225,140,.05)}
+  .block.gold h3{color:#ffe8a3;border-left-color:#ffe08a}
+  .block p{font-size:14.5px;line-height:1.95;color:#dce5ef;text-indent:2em;margin-bottom:12px}
+  .block p:last-child{margin-bottom:0}
+  .quote-box{margin:14px 0;padding:12px 16px;border-left:3px solid rgba(255,220,130,.6);background:rgba(0,0,0,.3);font-size:14px;line-height:1.9;color:#f2ead6}
+  footer{text-align:center;padding:24px 16px 40px;font-size:12px;color:#6f7f91;border-top:1px solid rgba(255,255,255,.08)}
+  @media(max-width:600px){.lang-box{position:static;text-align:right;margin-bottom:8px}.profile-top{padding:16px}.profile-img{width:120px;height:132px}.block{padding:18px 16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="lang-box">Language: <select><option>中文（简体）</option><option>English (Coming Soon)</option></select></div>
+  <h1>莫尔菲欧大陆<span>™</span></h1>
+</header>
+<nav>
+  <div class="nav-item"><a class="nav-btn" href="index.html">首页</a></div>
+  <div class="nav-item"><a class="nav-btn" href="news.html">官方新闻</a></div>
+  <div class="nav-item"><a class="nav-btn" href="studio.html">工作室</a></div>
+  <div class="nav-item">
+    <span class="nav-btn">内容资料 ▾</span>
+    <div class="dropdown">
+      <a href="characters.html">角色</a>
+      <a href="lore.html">背景</a>
+      <a href="#">设定</a>
+    </div>
+  </div>
+  <div class="nav-item">
+    <span class="nav-btn">官方漫画 ▾</span>
+    <div class="dropdown">
+      <a href="#">《金色的牢笼》</a>
+      <a href="#">《魔天战争》</a>
+    </div>
+  </div>
+  <div class="nav-item"><a class="nav-btn" href="#">二创/粉丝同人集</a></div>
+</nav>
+<main>
+  <a class="back-link" href="org-dawn.html">← 返回黎明组织</a>
+
+  <div class="profile-top">
+    <div class="profile-img"><img src="IMG_20261217_235651.jpg" alt="阿幸"></div>
+    <div class="profile-head">
+      <h2>阿幸</h2>
+      <div class="sub">A-Xing ｜ 代号：黎</div>
+      <div style="font-size:12px;color:#9fb0c3;margin-bottom:10px;">※ 本页为莫尔菲欧大陆世界观角色“黎”，请与创作者日常 OC / 直播形象相区分。图片为代替图片，未来会换。</div>
+      <div class="meta-grid">
+        <span><strong>年龄：</strong>16左右（莫尔菲欧）/ 14（地球）</span>
+        <span><strong>性别：</strong>男</span>
+        <span><strong>种族：</strong>不明（混血，猫族基因与狗族基因各占一半）</span>
+        <span><strong>武器：</strong>单手剑——黎明圣剑</span>
+        <span><strong>阵营：</strong>兵家 / 黎明组织 / 第6执行官 / 混沌使者第11位</span>
+        <span><strong>特殊能力：</strong>混沌领域——强化自我类型</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="block gold">
+    <h3>外貌特征</h3>
+    <p>出奇的离谱，他的全身都是白色，看起来是如此秀丽、美貌，他的样子甚至超出了能用词语形容的程度，唯独最醒目的可能就是他那双金色的眼眸……</p>
+    <p>可全身都是白色，也有一个很大的弊端——一旦战斗起来或者被打倒在地上、翻滚等等，沾到他身上的灰尘一眼就能看到……护理毛发等等又得耗费大量的时间，毕竟他是一身白色毛发……</p>
+  </div>
+
+  <div class="block">
+    <h3>背景故事 · 从地球到莫尔菲欧</h3>
+    <p>本是在人类世界上学的一名普通初中生，学习上一般，在学校里经常受欺负。班里有非常多的混子，好学生和混子学生都一副德行，他已经失去了任何希望，只想上完学就完事了。</p>
+    <p>偶然间，他发现自己的父母总是在晚间和黎明时外出。后来，他悄悄跟随，发现了一个惊天大秘密：他的父母和一帮神秘人利用一个装置，似乎在进行时空穿梭。后来他每天都在想着，以至于课堂上开小差、成绩下降；老师也注意到这一情况并反馈给了他的家人。在家人追问下，他终于说出了口，表示自己不愿待在这个世界，想跟着他们一起去别的世界。他的父母无奈，只好带着他去了另一个世界——莫尔菲欧大陆。</p>
+    <p>因为特殊原因，穿越过去后，他的年龄直接从零开始，记忆也清除了（阿幸的父母委托博士干的，毕竟来到了一个新世界，就不能再保留过去的那些习惯等了）。他在这个新的世界又重新经历了一次成长。在他三岁时，他重新获得了身体的意识控制权。他享受着这个大陆，这个毛茸茸的Furry大陆，还在这里结交了一位好兄弟——枫。真没想到这一切居然都是真的，他似乎爱上了这里，不愿再返回——但这一切都只是表面……</p>
+    <p>没过多久，在阿幸六岁时，他的父母就会经常外出，每次回来时都是非常疲倦。阿幸很不理解为何，直到后来，他发现一帮神秘人来到了他们所居住的地方，在这里抓人，甚至为了审讯而滥杀无辜。这一切全部映入了他的眼中。在父母回来后，他道出了这一切，而他的父母也给出了回答：</p>
+    <div class="quote-box">
+      “一切并不是你想象的那样。这并不像我们想象中的那些是充满爱和平与温暖的毛茸茸大陆，而是……残酷、冷血、无情。在这里，战争是家常便饭，每天都会发生……我们，既是为了维护两个世界之间的安全，同时也是为了这个地方……”
+    </div>
+    <p>知道真相后，阿幸并没有恐慌，甚至觉得还有趣。再后来，他的父母外出的频率越来越繁。后来的一个晚上，阿幸的父亲找到他，跟他说：“如果有一天没见我们回来，那么听好：如果有能力就赶紧离开这个地方；没有，就去找你那最好的兄弟——枫，然后通过他们去找寻带着302这个徽章的人，把我教给你的那句谜语告诉他们，好吗？”</p>
+    <p>阿幸很慌张，只是本能地点头。再后来，没想到阿幸父亲的话“预言成功”了——他们没再回来。没多久，一帮似乎是从别的大陆来的人闯进阿幸所居住的乡村，在这里扫荡、抓人，这个村子变得到处破烂不堪、流离失所，而阿幸也流浪在街头。</p>
+    <p>在流浪了数天后，又有一帮人来到了这个乡村，但他们跟之前的人不一样，他们救死扶伤、帮忙恢复乡村。而阿幸也看到一个人身上别着“302”这个徽章。他找到了一位戴着眼镜的人，在得到是302的人后，将阿幸父亲教给他的谜语告诉给了那个人。在听后，那个人似乎震惊不已，带着小阿幸去找其他人。他不知道发生了什么，只知道在场的人都是皱眉头和唉声叹气地摇头。</p>
+    <p>那个戴着眼镜的人找到阿幸，跟他说有没有兴趣跟着他们。阿幸在当时犹豫不决，不知道面前的那些人该不该信任，但最终，他还是选择了信任，因为他们做的事是好的。并且他还提出了一个比较大胆的要求：他希望这位戴眼镜的人能够做他的父亲。当时在场的所有人都愣住了，有些人想出来给个台阶下，不过被那个戴眼镜的人拒绝了。那个人蹲下身，对小阿幸笑了笑，说：“如果你想的话，当然可以，不过我可没有那么丰富的经验哦。”阿幸说：“只要有父亲就好……”那个人说：“那好吧，那我就勉为其难答应了。”</p>
+    <p>后来，他们把阿幸带去了一个被叫做“302”的组织。那里的人陪着阿幸成长，告诉他这个大陆的一切，传授他战斗技巧，希望能把他培养成302的人。本以为是一个新的美好开始，但又来了一个转折……</p>
+    <p>后来，阿幸突然改变主意，不愿跟着这个和蔼可亲的“302组织”，而是去到了跟302组织合作的“黎明组织”——一个令人闻风丧胆的组织。当时302的每个人都为他感到不解，但他只是说：“我只是在做我自认为正确的事……”</p>
+    <p>后来，他去了黎明组织，并在那里混出了地位，成了一名执行官。（此时又发生了一个转折：阿幸找到自己的师傅，希望师傅可以托关系找一个会法术的人造出一个假的“阿幸”，用它来代替自己，自己要去干一些更有意义的事。）</p>
+    <p>在安定一段时间后，黎明组织的首领年迈越来越大，一名执行官突然起了心思，他派这个“阿幸”等人去刺杀首领。但他还是低估了首领的实力，即便年龄再老，他还是像往常一样充满战斗力。但他并没有选择杀了当时妨碍到他欣赏夜晚风景的“阿幸”和其他时间段刺杀他的人。在阿幸来刺杀他时，他向“阿幸”说了一些道理，并放开了“阿幸”的手，让他的剑刺入了自己的身体。首领就此身亡。</p>
+    <p>那位执行官的目的得逞，他加冕为王，黎明组织开始变得动荡不安。他派人去各个博物馆和大陆的各个地方收集一种被叫做能量石的石头，想以此为自己的武器充能，毁灭这个大陆、统治它。</p>
+    <p>一位“打工人”受够了工作——这个打工人就是阿幸小时候的兄弟枫。每天除了上下班无事可干，只能干巴巴地坐在电脑前像活死人一样敲键盘，甚至有时还得加班到深夜，还没有奖金可拿。他向合租的室友抱怨了这件事，而他的室友，正是当时帮助阿幸的那个戴眼镜的人，不过现在他已经老了一些。听完吐槽后，他竟然带着枫来到了302的一个秘密小基地，并邀请他加入302。枫想都没想直接加入了，他已经受够了打工人的生活，并且这家伙从小就有个英雄梦。</p>
+    <p>后来，枫的小团队中又增添了几个人。从此，他们就一直维持所生活的城市——安特市的安全。在得知黎明组织的事后，他们有一个大胆的决定：要只凭六个人的情况下对抗整个黎明组织。于是，阿幸和枫之间发生了许多奇妙的故事和争斗，而他们的朋友和兄弟们也被牵入其中……</p>
+  </div>
+</main>
+<footer>© 2026 Morpheo Continent | A-Xing. All rights reserved.</footer>
+</body>
+</html>
