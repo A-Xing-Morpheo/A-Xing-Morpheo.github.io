@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>雅威 | 角色档案 · 莫尔菲欧大陆™</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei",sans-serif;color:#e8e8e8;min-height:100vh;background:radial-gradient(circle at 10% 90%,rgba(80,110,140,.25),transparent 45%),linear-gradient(135deg,#050507 0%,#0a0c10 55%,#11151c 100%);position:relative;overflow-x:hidden}
+  body::before{content:"";position:fixed;left:-40px;bottom:-40px;width:420px;height:420px;opacity:.22;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z' fill='none' stroke='%2399b3cc' stroke-width='1.2'/%3E%3Cpath d='M28 64 L56 80 L56 112 L28 128 L0 112 L0 80 Z' fill='none' stroke='%2399b3cc' stroke-width='1.2'/%3E%3C/svg%3E")}
+  header{text-align:center;padding:34px 20px 12px;position:relative;z-index:2}
+  header h1{font-size:30px;letter-spacing:4px;color:#fff;text-shadow:0 0 14px rgba(140,190,255,.35)}
+  header h1 span{font-size:14px;vertical-align:super;opacity:.8}
+  .lang-box{position:absolute;right:22px;top:26px;font-size:12px;color:#9fb0c3}
+  .lang-box select{margin-left:6px;background:#10141b;color:#d8e2ee;border:1px solid rgba(255,255,255,.18);border-radius:4px;padding:3px 6px;font-size:12px}
+  nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:18px 16px;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.02);position:relative;z-index:99;overflow:visible}
+  .nav-item{position:relative}
+  .nav-btn{display:inline-block;padding:8px 14px;color:#d8e2ee;text-decoration:none;font-size:14px;border:1px solid rgba(255,255,255,.14);border-radius:4px;background:rgba(0,0,0,.35);cursor:pointer;transition:.2s}
+  .nav-btn:hover{color:#fff;border-color:rgba(140,190,255,.6);box-shadow:0 0 10px rgba(140,190,255,.25)}
+  .dropdown{display:none;position:absolute;left:0;top:100%;min-width:160px;margin-top:6px;background:#10141b;border:1px solid rgba(255,255,255,.16);border-radius:4px;z-index:999;overflow:hidden}
+  .dropdown a{display:block;padding:9px 12px;font-size:13px;color:#c7d3e0;text-decoration:none}
+  .dropdown a:hover{background:rgba(140,190,255,.12);color:#fff}
+  .nav-item:hover .dropdown,.nav-item:focus-within .dropdown{display:block}
+  main{max-width:860px;margin:0 auto;padding:36px 22px 80px;position:relative;z-index:2}
+  .back-link{display:inline-block;margin-bottom:16px;color:#9fc7ff;text-decoration:none;font-size:14px}
+  .back-link:hover{text-decoration:underline}
+  .profile-top{display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding:22px;border:1px solid rgba(255,110,110,.35);background:rgba(120,20,20,.08);border-radius:12px;margin-bottom:24px}
+  .profile-img{width:150px;height:165px;flex:none;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:#c9a5a5;border:1px solid rgba(255,120,120,.45);background:rgba(0,0,0,.35);border-radius:10px;overflow:hidden}
+  .profile-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .profile-head{flex:1;min-width:220px}
+  .profile-head h2{font-size:28px;color:#fff;margin-bottom:6px;letter-spacing:2px}
+  .profile-head .sub{color:#ff9e9e;font-size:14px;margin-bottom:12px}
+  .meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;font-size:13.5px;color:#d4dde8;line-height:1.7}
+  .meta-grid span strong{color:#fff}
+  .block{padding:22px 24px;margin-bottom:22px;border:1px solid rgba(140,190,255,.22);background:rgba(255,255,255,.03);border-radius:10px}
+  .block h3{font-size:18px;color:#9fc7ff;margin-bottom:12px;border-left:3px solid rgba(140,190,255,.7);padding-left:10px}
+  .block.danger{border-color:rgba(255,110,110,.35);background:rgba(120,20,20,.06)}
+  .block.danger h3{color:#ffadad;border-left-color:#ff7b7b}
+  .block p{font-size:14.5px;line-height:1.95;color:#dce5ef;text-indent:2em;margin-bottom:12px}
+  .block p:last-child{margin-bottom:0}
+  .quote{border-left:3px solid rgba(255,160,160,.55);padding:10px 14px;margin:12px 0;background:rgba(0,0,0,.25);color:#f0dada;font-style:italic;text-indent:0}
+  footer{text-align:center;padding:24px 16px 40px;font-size:12px;color:#6f7f91;border-top:1px solid rgba(255,255,255,.08)}
+  @media(max-width:600px){.lang-box{position:static;text-align:right;margin-bottom:8px}.profile-top{padding:16px}.profile-img{width:120px;height:132px}.block{padding:18px 16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="lang-box">Language: <select><option>中文（简体）</option><option>English (Coming Soon)</option></select></div>
+  <h1>莫尔菲欧大陆<span>™</span></h1>
+</header>
+<nav>
+  <div class="nav-item"><a class="nav-btn" href="index.html">首页</a></div>
+  <div class="nav-item"><a class="nav-btn" href="news.html">官方新闻</a></div>
+  <div class="nav-item"><a class="nav-btn" href="studio.html">工作室</a></div>
+  <div class="nav-item">
+    <span class="nav-btn">内容资料 ▾</span>
+    <div class="dropdown">
+      <a href="characters.html">角色</a>
+      <a href="lore.html">背景</a>
+      <a href="#">设定</a>
+    </div>
+  </div>
+  <div class="nav-item">
+    <span class="nav-btn">官方漫画 ▾</span>
+    <div class="dropdown">
+      <a href="#">《金色的牢笼》</a>
+      <a href="#">《魔天战争》</a>
+    </div>
+  </div>
+  <div class="nav-item"><a class="nav-btn" href="#">二创/粉丝同人集</a></div>
+</nav>
+<main>
+  <a class="back-link" href="org-paragon.html">← 返回典范琦组织</a>
+
+  <div class="profile-top">
+    <div class="profile-img">[ 雅威图片 .jpg ]</div>
+    <div class="profile-head">
+      <h2>雅威</h2>
+      <div class="sub">Yahweh ｜ 代号：天平（废弃代号：卡密）</div>
+      <div class="meta-grid">
+        <span><strong>年龄：</strong>26</span>
+        <span><strong>性别：</strong>男</span>
+        <span><strong>种族：</strong>狐狸</span>
+        <span><strong>阵营：</strong>鬼家 / 典范琦组织 / 第1执行官 / 鬼家家长 / 新世界的审判者</span>
+        <span><strong>特征：</strong>浅棕色毛色，鬼家默罗根学校校服，深红披风，一灰一红异色瞳。</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="block danger">
+    <h3>特殊能力 · 深渊之眼</h3>
+    <p>据说……那是双来自地狱的眼睛。鬼家的最高禁忌魔咒——通过自己的灵魂向地狱直接交流，将自己的灵魂卖给地狱，从而获得地狱的能力。</p>
+    <p>可以直接看到他人存活的时间，并通过修改规则（例如强制修改他人的命运）来干涉寿命。简单来讲，他可以预知未来，但预知的未来只能是20分钟之后的事情；他可以随意改变这20分钟之后以及这之间将发生的事情，以此来干涉他人的寿命，使他人的存活时间强制发生变化。绝大部分情况下是减少，但也有概率延长寿命……这种能力不是直接杀死对方，而是影响他人的寿命。</p>
+    <p>但由于将灵魂卖给了地狱，每次使用这个能力后都会减少自己1年的寿命，并受到来自地狱的精神污染，且越来越严重，最终可达到精神崩溃自杀而死。倘若将这个能力在同一个人身上用了四次，那么通过能力之手在未来的20分钟之内将这个人杀死后，这四次会直接抵消，超出时间的返还一半；没成功则直接白丢一年寿命，寿命会返还，但精神影响的减弱不多。如果有他人因素，例如被别人杀死或被环境杀死，那么就会乘以1/2，返还一半；如果自己手动杀死，同样返还1/2。</p>
+  </div>
+
+  <div class="block">
+    <h3>背景故事 · 旧世界的恨意</h3>
+    <p>雅威曾是鬼家默罗根学校的一名学生，成绩在班里属于中等水平。他的父母整天阴阳怪气、发牢骚，但雅威并不在乎，他只想：我考上，我远离，我离开，断联系，拜拜。就这么简单。</p>
+    <p>学校里有一些不正经的学生故意搞“特色”，雅威曾是受害者之一。但他的性格偏向孤僻和内向，没有向外诉说，也没有求援，私下里通过“傻笑”和狂笑来缓解压力。</p>
+    <p>他恨这个世界，恨这个世界为何如此不公，不重视这些问题。倘若他能掌管这个世界，他绝对会对这个旧世界进行一次大清洗，并创造一个新世界。在他看来，神明和恶魔全部都是狗屁，只有疯子才会信。（即便他后来将灵魂卖给了恶魔，据他所说，这是为了大业的必要小牺牲。）</p>
+  </div>
+
+  <div class="block danger">
+    <h3>背景故事 · 卷轴与玛门</h3>
+    <p>在一次偶然的机会间，他接触到了一个邪教组织。这个邪教组织早就臭名远扬，因为信奉恶魔，并且每天画法阵拿无辜人的生命当作献祭品企图召唤恶魔，是鬼家中几个口碑不怎么好的组织之一。后来，他趁着夜色偷偷溜了进去——凭借着当时年龄尚小、娇小的身板，竟没有一个人发现他的踪迹。他溜进卷轴存放的地方，想看看能不能发现一些自己可以习得的东西。他发现了几个被专门列在展示台上的卷轴，其中一个最为耀眼，甚至还专门有一盏独特的展示灯照着。他想都没想，就直接把那个卷轴拿走，就这样悄无声息地完成了一次偷盗……</p>
+    <p>回家后他将房门反锁，独自一人在卧室的书桌上铺开卷轴。里面记载的大体内容是通过献祭灵魂来交换能力。他按照卷轴上的描述，有模有样地画了一个倒立的五芒星法阵，在五个角各放置了一根蜡烛，在正中央用血画了“666”。随后，他关上灯，站到逆五芒星的尖角，轻轻划破手腕。随着血滴到尖角，血似乎有生命般受到刺激，开始向周围蔓延，直到整个五芒星上都是血。雅威开始照着卷轴念诵那些话，向恶魔表示自己的忠心和向往，发自内心地祈祷。</p>
+    <p>周围蜡烛的火焰开始变得不稳定，似乎随时会熄灭，而“666”这个数字开始变得猩红。在一声只有雅威能听到的、来自深渊与地狱中的低语后，所有蜡烛全部熄灭，光芒全部消失。法阵正中央突然冒出一团雾，包裹住整个法阵。随着烟雾逐渐消散，一个人影赫然站在正中间。此时法阵重新亮起，照亮了那个人影——玛门。</p>
+    <p>他正站在那里摆弄着上一位召唤她的邪教徒的灵魂币（将灵魂封印到金币中，俗称灵魂币）。</p>
+    <div class="quote">
+      “呵呵…那么……你想怎么样啊？这位信奉恶魔的教徒，是希望完成你的私欲，还是被我们‘救赎’？”<br>
+      “我需要力量……”<br>
+      “Power？呵呵呵……这种要求也很常见…那么，你想要什么呢？”<br>
+      雅威看了一眼卷轴，随后说了出来：“我想用我的灵魂……换取那来自地狱中的深渊之眼………”<br>
+      玛门停止摆弄手中的灵魂币，轻轻往空中一抛，收到掌心之中：“哦？你再重复一遍。”<br>
+      “我说……”雅威的语气突然重了些，“我要用我的灵魂换……”<br>
+      “喂，你最好搞清楚你在跟谁说话……不要没大没小的……”玛门突然一把掐住他的脖子，单手把他提了起来，“你这家伙根本就不是邪教徒什么的吧？就你这穿着…看着都不像……”<br>
+      雅威被掐到无法正常说话，玛门对他也没有多温柔，直接松开让他摔在地上。<br>
+      “哼…你说拿你的灵魂来换？你的灵魂也不值多少价钱…欺凌，被欺负，那也是活该，还妄想改变世界，重启这整个世界？你以为自己能有多强？光这些……你的灵魂根本一文不值……”玛门目光在他身上停留的时间不超过三秒。<br>
+      “罢了，看你年龄还不那么大，就便宜你吧……灵魂的价值不高，但不要白不要…………反正这能力又没多强，真不知道你是怎么想的……”<br>
+      玛门随手一挥，雅威突然感到眼部不适，当场跪在地上捂住眼睛。<br>
+      “能力介绍什么的，用你这双眼睛再去看那个卷轴吧。这可是不可逆的过程，现在反悔还来得及，但不多。你的灵魂将属于地狱，无法上天堂；当你死后去到地狱，你无法转生，你要承受无尽轮回的痛苦和折磨……”玛门凑到他的耳边，轻轻吹了口气，“你还答应吗？”<br>
+      “我…我不后悔………”<br>
+      “呵呵…那好吧，随你便吧，你可是足足浪费了我将近快十分钟……”说完，玛门回过头，雅威身体里一道蓝色光束飘了出来，来到玛门身边，一同消失在法阵中。
+    </div>
+    <p>当雅威再次睁开眼看向镜子时，他的眼眸已经变成一红一灰；再次看向那个卷轴，卷轴上的文字和图片发生变化，成了能力的介绍、使用方法以及副作用。</p>
+    <p>后来，雅威回到学校后没几天，经常欺负他的那几个人就接连意外身亡。</p>
+    <p>毕业后，雅威用自己的能力又杀害了鬼家的家长，威胁鬼家的家主（最强的组织被称为家主，家主的首领就是“家长”），随后自己坐到了家长的位置上，统领了整个鬼家。但鬼家却也越来越动荡……这间接催化了金玫瑰组织的出现……</p>
+  </div>
+</main>
+<footer>© 2026 Morpheo Continent | A-Xing. All rights reserved.</footer>
+</body>
+</html>
