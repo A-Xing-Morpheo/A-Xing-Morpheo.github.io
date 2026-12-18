@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>302组织 · 角色 | 莫尔菲欧大陆™</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei",sans-serif;color:#e8e8e8;min-height:100vh;background:radial-gradient(circle at 10% 90%,rgba(80,110,140,.25),transparent 45%),linear-gradient(135deg,#050507 0%,#0a0c10 55%,#11151c 100%);position:relative;overflow-x:hidden}
+  body::before{content:"";position:fixed;left:-40px;bottom:-40px;width:420px;height:420px;opacity:.22;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z' fill='none' stroke='%2399b3cc' stroke-width='1.2'/%3E%3Cpath d='M28 64 L56 80 L56 112 L28 128 L0 112 L0 80 Z' fill='none' stroke='%2399b3cc' stroke-width='1.2'/%3E%3C/svg%3E")}
+  header{text-align:center;padding:34px 20px 12px;position:relative;z-index:2}
+  header h1{font-size:30px;letter-spacing:4px;color:#fff;text-shadow:0 0 14px rgba(140,190,255,.35)}
+  header h1 span{font-size:14px;vertical-align:super;opacity:.8}
+  .lang-box{position:absolute;right:22px;top:26px;font-size:12px;color:#9fb0c3}
+  .lang-box select{margin-left:6px;background:#10141b;color:#d8e2ee;border:1px solid rgba(255,255,255,.18);border-radius:4px;padding:3px 6px;font-size:12px}
+  nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:18px 16px;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.02);position:relative;z-index:99;overflow:visible}
+  .nav-item{position:relative}
+  .nav-btn{display:inline-block;padding:8px 14px;color:#d8e2ee;text-decoration:none;font-size:14px;border:1px solid rgba(255,255,255,.14);border-radius:4px;background:rgba(0,0,0,.35);cursor:pointer;transition:.2s}
+  .nav-btn:hover{color:#fff;border-color:rgba(140,190,255,.6);box-shadow:0 0 10px rgba(140,190,255,.25)}
+  .dropdown{display:none;position:absolute;left:0;top:100%;min-width:160px;margin-top:6px;background:#10141b;border:1px solid rgba(255,255,255,.16);border-radius:4px;z-index:999;overflow:hidden}
+  .dropdown a{display:block;padding:9px 12px;font-size:13px;color:#c7d3e0;text-decoration:none}
+  .dropdown a:hover{background:rgba(140,190,255,.12);color:#fff}
+  .nav-item:hover .dropdown,.nav-item:focus-within .dropdown{display:block}
+  main{max-width:860px;margin:0 auto;padding:36px 22px 80px;position:relative;z-index:2}
+  .back-link{display:inline-block;margin-bottom:16px;color:#9fc7ff;text-decoration:none;font-size:14px}
+  .back-link:hover{text-decoration:underline}
+  .page-title{text-align:center;margin-bottom:26px}
+  .page-title h2{font-size:26px;color:#fff;letter-spacing:2px;margin-bottom:6px}
+  .page-title p{font-size:13px;color:#9fb0c3;letter-spacing:1px}
+  .char-list{display:flex;flex-direction:column;gap:18px}
+  .char-card{display:flex;gap:18px;align-items:center;padding:16px;text-decoration:none;color:#dce5ef;border:1px solid rgba(140,190,255,.26);background:rgba(255,255,255,.03);border-radius:10px;transition:.22s}
+  .char-card:hover{border-color:rgba(140,190,255,.75);background:rgba(140,190,255,.07);box-shadow:0 0 18px rgba(140,190,255,.2);transform:translateY(-2px)}
+  .char-thumb{width:116px;height:126px;flex:none;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:#8ea3b8;border:1px solid rgba(140,190,255,.4);background:rgba(0,0,0,.28);border-radius:8px;overflow:hidden}
+  .char-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .char-info h3{font-size:20px;color:#fff;margin-bottom:4px}
+  .char-info .code{font-size:12px;color:#9fc7ff;margin-bottom:8px;display:block}
+  .char-info p{font-size:13.5px;line-height:1.8;color:#b9c6d6}
+  footer{text-align:center;padding:24px 16px 40px;font-size:12px;color:#6f7f91;border-top:1px solid rgba(255,255,255,.08)}
+  @media(max-width:600px){.lang-box{position:static;text-align:right;margin-bottom:8px}.char-card{flex-direction:column;align-items:flex-start}.char-thumb{width:96px;height:106px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="lang-box">Language: <select><option>中文（简体）</option><option>English (Coming Soon)</option></select></div>
+  <h1>莫尔菲欧大陆<span>™</span></h1>
+</header>
+<nav>
+  <div class="nav-item"><a class="nav-btn" href="index.html">首页</a></div>
+  <div class="nav-item"><a class="nav-btn" href="news.html">官方新闻</a></div>
+  <div class="nav-item"><a class="nav-btn" href="studio.html">工作室</a></div>
+  <div class="nav-item">
+    <span class="nav-btn">内容资料 ▾</span>
+    <div class="dropdown">
+      <a href="characters.html">角色</a>
+      <a href="lore.html">背景</a>
+      <a href="#">设定</a>
+    </div>
+  </div>
+  <div class="nav-item">
+    <span class="nav-btn">官方漫画 ▾</span>
+    <div class="dropdown">
+      <a href="#">《金色的牢笼》</a>
+      <a href="#">《魔天战争》</a>
+    </div>
+  </div>
+  <div class="nav-item"><a class="nav-btn" href="#">二创/粉丝同人集</a></div>
+</nav>
+<main>
+  <a class="back-link" href="family-bing.html">← 返回兵家组织</a>
+  <div class="page-title">
+    <h2>302组织 · 角色档案</h2>
+    <p>Organization 302</p>
+  </div>
+  <div class="char-list">
+
+    <a class="char-card" href="char-mel.html">
+      <div class="char-thumb">[ 梅尔·拉德图片 .jpg ]</div>
+      <div class="char-info">
+        <h3>梅尔·拉德</h3>
+        <span class="code">代号：“博士” / Dr.M</span>
+        <p>年龄：【未知 / 不愿透露】 ｜ 性别：男<br>
+        阵营：兵家 / 302组织 / 302最高指挥官 / 302创始人<br>
+        特征：白大褂、眼镜（装帅用）、短剑长剑飞刀。能力“诸黄昏晓”。</p>
+      </div>
+    </a>
+
+    <a class="char-card" href="char-feng.html">
+      <div class="char-thumb">[ 枫图片 .jpg ]</div>
+      <div class="char-info">
+        <h3>枫</h3>
+        <span class="code">代号：枫</span>
+        <p>年龄：19 ｜ 性别：男<br>
+        阵营：兵家 / 302组织 / 第2执行官 / 公认第1执行官<br>
+        特征：橙色毛发，302特制作战服，时常裹着围巾。能力“认真时刻”。</p>
+      </div>
+    </a>
+
+  </div>
+</main>
+<footer>© 2026 Morpheo Continent | A-Xing. All rights reserved.</footer>
+</body>
+</html>
