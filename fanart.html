@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>二创/粉丝图集 | 莫尔菲欧大陆™</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Microsoft YaHei",sans-serif;
+    color:#e8e8e8;
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 10% 90%, rgba(80,110,140,.25), transparent 45%),
+      linear-gradient(135deg,#050507 0%,#0a0c10 55%,#11151c 100%);
+    position:relative;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    left:-40px;bottom:-40px;width:420px;height:420px;
+    opacity:.22;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z' fill='none' stroke='%2399b3cc' stroke-width='1.2'/%3E%3Cpath d='M28 64 L56 80 L56 112 L28 128 L0 112 L0 80 Z' fill='none' stroke='%2399b3cc' stroke-width='1.2'/%3E%3C/svg%3E");
+  }
+  header{text-align:center;padding:34px 20px 12px;position:relative;z-index:2}
+  header h1{font-size:30px;letter-spacing:4px;color:#fff;text-shadow:0 0 14px rgba(140,190,255,.35)}
+  header h1 span{font-size:14px;vertical-align:super;opacity:.8}
+  .lang-box{position:absolute;right:22px;top:26px;font-size:12px;color:#9fb0c3}
+  .lang-box select{margin-left:6px;background:#10141b;color:#d8e2ee;border:1px solid rgba(255,255,255,.18);border-radius:4px;padding:3px 6px;font-size:12px}
+
+  nav{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:18px 16px;
+    border-top:1px solid rgba(255,255,255,.12);
+    border-bottom:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.02);
+    position:relative;z-index:99;overflow:visible;
+  }
+  .nav-item{position:relative}
+  .nav-btn{
+    display:inline-block;padding:8px 14px;color:#d8e2ee;text-decoration:none;font-size:14px;
+    border:1px solid rgba(255,255,255,.14);border-radius:4px;background:rgba(0,0,0,.35);
+    cursor:pointer;transition:.2s;
+  }
+  .nav-btn:hover{color:#fff;border-color:rgba(140,190,255,.6);box-shadow:0 0 10px rgba(140,190,255,.25)}
+  .dropdown{
+    display:none;position:absolute;left:0;top:100%;min-width:160px;margin-top:6px;
+    background:#10141b;border:1px solid rgba(255,255,255,.16);border-radius:4px;z-index:999;overflow:hidden;
+  }
+  .dropdown a{display:block;padding:9px 12px;font-size:13px;color:#c7d3e0;text-decoration:none}
+  .dropdown a:hover{background:rgba(140,190,255,.12);color:#fff}
+  .nav-item:hover .dropdown,.nav-item:focus-within .dropdown{display:block}
+
+  main{
+    max-width:860px;margin:0 auto;padding:26px 22px 80px;position:relative;z-index:2;
+  }
+
+  /* 顶部欢迎区：紧贴导航栏下方，无边框无底色 */
+  .welcome-row{
+    display:flex;
+    align-items:center;
+    gap:24px;
+    flex-wrap:wrap;
+    padding:6px 0 26px;
+  }
+  .welcome-avatar{
+    width:138px;
+    height:138px;
+    flex:none;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 0 18px rgba(140,190,255,.22);
+  }
+  .welcome-avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center top;
+    display:block;
+  }
+  .welcome-text{
+    flex:1;
+    min-width:240px;
+    line-height:1.9;
+    color:#f0f6ff;
+    text-shadow:0 0 10px rgba(140,190,255,.12);
+  }
+  .welcome-text .line1{
+    font-size:22px;
+    font-weight:bold;
+    letter-spacing:1px;
+  }
+  .welcome-text .line2{
+    font-size:18px;
+    color:#d2e0f0;
+    margin-top:6px;
+  }
+
+  .section-title{
+    display:flex;align-items:center;gap:14px;font-size:20px;color:#fff;margin:6px 0 30px;
+  }
+  .section-title::before,.section-title::after{
+    content:"";flex:1;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);
+  }
+
+  /* 空作品提示区：无边框无底色，图片在左侧放大，文字在右侧 */
+  .empty-seat{
+    display:flex;
+    align-items:center;
+    gap:28px;
+    flex-wrap:wrap;
+    padding:10px 0 20px;
+  }
+  .meme-side{
+    flex:none;
+    width:260px;
+    max-width:100%;
+    text-align:center;
+  }
+  .meme-side .meme-img{
+    display:block;
+    width:100%;
+    height:auto;
+    border-radius:14px;
+  }
+  .meme-side .credit{
+    font-size:12.5px;
+    color:#8ea3b8;
+    margin-top:8px;
+    letter-spacing:.5px;
+  }
+  .empty-text{
+    flex:1;
+    min-width:220px;
+    line-height:1.95;
+    text-align:left;
+  }
+  .empty-text p{
+    font-size:17px;
+    color:#e6eef7;
+    margin:6px 0;
+  }
+  .empty-text p.sub-line{
+    font-size:15.5px;
+    color:#b8c7d8;
+  }
+
+  footer{
+    text-align:center;padding:24px 16px 40px;font-size:12px;color:#6f7f91;
+    border-top:1px solid rgba(255,255,255,.08);
+  }
+
+  @media(max-width:640px){
+    .lang-box{position:static;text-align:right;margin-bottom:8px}
+    .welcome-row{justify-content:center;text-align:center;gap:16px}
+    .welcome-avatar{width:112px;height:112px}
+    .welcome-text .line1{font-size:19px}
+    .welcome-text .line2{font-size:16px}
+    .empty-seat{flex-direction:column;text-align:center}
+    .meme-side{width:220px}
+    .empty-text{text-align:center}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="lang-box">Language: <select><option>中文（简体）</option><option>English (Coming Soon)</option></select></div>
+  <h1>莫尔菲欧大陆<span>™</span></h1>
+</header>
+<nav>
+  <div class="nav-item"><a class="nav-btn" href="index.html">首页</a></div>
+  <div class="nav-item"><a class="nav-btn" href="news.html">官方新闻</a></div>
+  <div class="nav-item"><a class="nav-btn" href="studio.html">工作室</a></div>
+  <div class="nav-item">
+    <span class="nav-btn">内容资料 ▾</span>
+    <div class="dropdown">
+      <a href="characters.html">角色</a>
+      <a href="lore.html">背景</a>
+      <a href="#">设定</a>
+    </div>
+  </div>
+  <div class="nav-item">
+    <span class="nav-btn">官方漫画 ▾</span>
+    <div class="dropdown">
+      <a href="comic-goldencage.html">《金色的牢笼》</a>
+      <a href="comic-motian.html">《魔天战争》</a>
+    </div>
+  </div>
+  <div class="nav-item"><a class="nav-btn" href="fanart.html">二创/粉丝同人集</a></div>
+</nav>
+
+<main>
+  <!-- 阿幸头像紧贴导航栏下方 -->
+  <div class="welcome-row">
+    <div class="welcome-avatar">
+      <img src="IMG_20261217_235651.jpg" alt="阿幸">
+    </div>
+    <div class="welcome-text">
+      <div class="line1">终于等到你啦！（*＾3＾）/～☆</div>
+      <div class="line2">快来坐坐，一起欣赏欣赏画作什么的吧～</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">二创 / 粉丝图集</h2>
+
+  <div class="empty-seat">
+    <div class="meme-side">
+      <img class="meme-img" src="mimi.png" alt="咪！">
+      <div class="credit">（V表情包：@蟹蟹水母）</div>
+    </div>
+    <div class="empty-text">
+      <p>嗷呜…没有一个作品呢……要不要抢个座位呢？（・∀・）</p>
+      <p class="sub-line">说不定会有官方标记呢～！( ＾∇＾)</p>
+    </div>
+  </div>
+</main>
+
+<footer>© 2026 Morpheo Continent | A-Xing. All rights reserved.</footer>
+</body>
+</html>
