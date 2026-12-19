@@ -19,204 +19,126 @@
   body::before {
     content: "";
     position: fixed;
-    left: -40px;
-    bottom: -40px;
-    width: 420px;
-    height: 420px;
-    opacity: 0.22;
-    pointer-events: none;
+    left: -40px; bottom: -40px; width: 420px; height: 420px;
+    opacity: 0.22; pointer-events: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z' fill='none' stroke='%2399b3cc' stroke-width='1.2'/%3E%3Cpath d='M28 64 L56 80 L56 112 L28 128 L0 112 L0 80 Z' fill='none' stroke='%2399b3cc' stroke-width='1.2'/%3E%3C/svg%3E");
   }
-  header {
-    text-align: center;
-    padding: 34px 20px 12px;
-    position: relative;
-    z-index: 2;
-  }
-  header h1 {
-    font-size: 30px;
-    letter-spacing: 4px;
-    color: #ffffff;
-    text-shadow: 0 0 14px rgba(140, 190, 255, 0.35);
-  }
+  header { text-align: center; padding: 34px 20px 12px; position: relative; z-index: 2; }
+  header h1 { font-size: 30px; letter-spacing: 4px; color: #fff; text-shadow: 0 0 14px rgba(140,190,255,0.35); }
   header h1 span { font-size: 14px; vertical-align: super; opacity: 0.8; }
 
-  .lang-box {
-    position: absolute;
-    right: 22px;
-    top: 26px;
-    font-size: 12px;
-    color: #9fb0c3;
-  }
+  .lang-box { position: absolute; right: 22px; top: 26px; font-size: 12px; color: #9fb0c3; }
   .lang-box select {
-    margin-left: 6px;
-    background: #10141b;
-    color: #d8e2ee;
-    border: 1px solid rgba(255,255,255,0.18);
-    border-radius: 4px;
-    padding: 3px 6px;
-    font-size: 12px;
+    margin-left: 6px; background: #10141b; color: #d8e2ee;
+    border: 1px solid rgba(255,255,255,0.18); border-radius: 4px; padding: 3px 6px; font-size: 12px;
   }
 
   nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    padding: 18px 16px;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 18px 16px;
     border-top: 1px solid rgba(255,255,255,0.12);
     border-bottom: 1px solid rgba(255,255,255,0.12);
     background: rgba(255,255,255,0.02);
-    position: relative;
-    z-index: 99;
-    overflow: visible;
+    position: relative; z-index: 99; overflow: visible;
   }
   .nav-item { position: relative; }
   .nav-btn {
-    display: inline-block;
-    padding: 8px 14px;
-    color: #d8e2ee;
-    text-decoration: none;
-    font-size: 14px;
-    border: 1px solid rgba(255,255,255,0.14);
-    border-radius: 4px;
-    background: rgba(0,0,0,0.35);
-    cursor: pointer;
-    transition: 0.2s;
+    display: inline-block; padding: 8px 14px; color: #d8e2ee; text-decoration: none; font-size: 14px;
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 4px; background: rgba(0,0,0,0.35);
+    cursor: pointer; transition: 0.2s;
   }
-  .nav-btn:hover {
-    color: #fff;
-    border-color: rgba(140, 190, 255, 0.6);
-    box-shadow: 0 0 10px rgba(140, 190, 255, 0.25);
-  }
+  .nav-btn:hover { color: #fff; border-color: rgba(140,190,255,0.6); box-shadow: 0 0 10px rgba(140,190,255,0.25); }
   .dropdown {
-    display: none;
-    position: absolute;
-    left: 0;
-    top: 100%;
-    min-width: 160px;
-    margin-top: 6px;
-    background: #10141b;
-    border: 1px solid rgba(255,255,255,0.16);
-    border-radius: 4px;
-    z-index: 999;
-    overflow: hidden;
+    display: none; position: absolute; left: 0; top: 100%; min-width: 160px; margin-top: 6px;
+    background: #10141b; border: 1px solid rgba(255,255,255,0.16); border-radius: 4px; z-index: 999; overflow: hidden;
   }
-  .dropdown a {
-    display: block;
-    padding: 9px 12px;
-    font-size: 13px;
-    color: #c7d3e0;
-    text-decoration: none;
-  }
-  .dropdown a:hover { background: rgba(140, 190, 255, 0.12); color: #fff; }
-  .nav-item:hover .dropdown,
-  .nav-item:focus-within .dropdown { display: block; }
+  .dropdown a { display: block; padding: 9px 12px; font-size: 13px; color: #c7d3e0; text-decoration: none; }
+  .dropdown a:hover { background: rgba(140,190,255,0.12); color: #fff; }
+  .nav-item:hover .dropdown, .nav-item:focus-within .dropdown { display: block; }
 
-  main {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 36px 22px 70px;
-    position: relative;
-    z-index: 2;
-  }
-  .section-title {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-size: 20px;
-    color: #fff;
-    margin: 28px 0 18px;
-  }
-  .section-title::before,
-  .section-title::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
-  }
+  main { max-width: 860px; margin: 0 auto; padding: 36px 22px 70px; position: relative; z-index: 2; }
 
   .welcome-banner {
-    text-align: center;
-    padding: 26px 20px;
-    margin-bottom: 24px;
-    border: 1px solid rgba(140, 190, 255, 0.28);
-    background: rgba(140, 190, 255, 0.05);
+    text-align: center; padding: 26px 20px; margin-bottom: 24px;
+    border: 1px solid rgba(140,190,255,0.28);
+    background: rgba(140,190,255,0.05);
     border-radius: 10px;
   }
-  .welcome-banner h2 {
-    font-size: 20px;
-    color: #9fc7ff;
-    letter-spacing: 1px;
-    margin-bottom: 10px;
+  .welcome-banner h2 { font-size: 20px; color: #9fc7ff; letter-spacing: 1px; margin-bottom: 10px; }
+  .welcome-banner p { font-size: 14px; color: #cfd8e3; line-height: 1.8; }
+
+  .section-title {
+    display: flex; align-items: center; gap: 14px;
+    font-size: 20px; color: #fff; margin: 30px 0 18px;
   }
-  .welcome-banner p {
-    font-size: 14px;
-    color: #cfd8e3;
-    line-height: 1.8;
+  .section-title::before, .section-title::after {
+    content: ""; flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  }
+  .section-sub {
+    text-align: center; font-size: 13px; color: #8ea3b8; margin: -8px 0 18px;
   }
 
+  /* 官方公告卡片 */
   .letter-card {
-    padding: 24px 22px;
-    border: 1px solid rgba(255,255,255,0.15);
-    background: rgba(255,255,255,0.03);
-    border-radius: 10px;
-    line-height: 2;
-    font-size: 15px;
-    color: #dce5ef;
-    position: relative;
+    padding: 24px 22px; border: 1px solid rgba(140,190,255,0.25);
+    background: rgba(140,190,255,0.035); border-radius: 10px;
+    line-height: 2; font-size: 15px; color: #dce5ef;
   }
   .letter-card .date-tag {
-    display: inline-block;
-    font-size: 12px;
-    color: #9fc7ff;
+    display: inline-block; font-size: 12px; color: #9fc7ff;
     border: 1px solid rgba(140,190,255,0.35);
     background: rgba(140,190,255,0.08);
-    padding: 2px 10px;
-    border-radius: 999px;
-    margin-bottom: 14px;
+    padding: 2px 10px; border-radius: 999px; margin-bottom: 14px;
   }
-  .letter-card p {
-    text-indent: 2em;
-    margin-bottom: 12px;
-  }
-  .letter-sign {
-    text-align: right;
-    margin-top: 22px;
-    color: #fff;
-    line-height: 1.8;
-  }
-  .letter-sign span {
-    font-size: 13px;
-    color: #8ea3b8;
-  }
-  .letter-card a {
-    color: #9fc7ff;
-    text-decoration: underline;
-  }
+  .letter-card p { text-indent: 2em; margin-bottom: 12px; }
+  .letter-sign { text-align: right; margin-top: 22px; color: #fff; line-height: 1.8; }
+  .letter-sign span { font-size: 13px; color: #8ea3b8; }
 
-  .news-item {
-    padding: 16px 18px;
-    border-left: 3px solid rgba(140, 190, 255, 0.55);
-    background: rgba(255,255,255,0.025);
-    border-radius: 0 8px 8px 0;
-    margin-top: 14px;
-    color: #b9c6d6;
-    font-size: 14px;
-    line-height: 1.8;
+  /* 更新日志卡片 */
+  .log-card {
+    padding: 22px 24px; margin-top: 18px;
+    border-left: 3px solid rgba(140,190,255,0.55);
+    background: rgba(255,255,255,0.028);
+    border-radius: 0 10px 10px 0;
   }
-  .news-item strong { color: #fff; }
+  .log-card .news-meta {
+    display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center;
+    margin-bottom: 10px;
+  }
+  .log-card .date-tag {
+    display: inline-block; font-size: 12px; color: #9fc7ff;
+    border: 1px solid rgba(140,190,255,0.35);
+    background: rgba(140,190,255,0.08);
+    padding: 2px 10px; border-radius: 999px;
+  }
+  .log-card .tag-new {
+    font-size: 11px; color: #10141b; background: #9fc7ff;
+    padding: 2px 8px; border-radius: 999px; font-weight: bold;
+  }
+  .log-card h3 { font-size: 18px; color: #fff; margin-bottom: 10px; }
+  .log-card p, .log-card li {
+    font-size: 14.5px; line-height: 1.9; color: #cfd8e3;
+  }
+  .log-card p { text-indent: 2em; margin-bottom: 10px; }
+  .log-card ul { padding-left: 22px; margin: 8px 0 12px; }
+  .log-card li { margin-bottom: 6px; }
+  .log-card strong { color: #fff; }
+
+  .preview-box {
+    padding: 16px 18px; margin-top: 14px;
+    border: 1px dashed rgba(255,220,130,0.36);
+    background: rgba(255,220,130,0.04);
+    border-radius: 8px; color: #efe2c2; font-size: 14px; line-height: 1.9;
+  }
 
   footer {
-    text-align: center;
-    padding: 24px 16px 40px;
-    font-size: 12px;
-    color: #6f7f91;
+    text-align: center; padding: 24px 16px 40px; font-size: 12px; color: #6f7f91;
     border-top: 1px solid rgba(255,255,255,0.08);
   }
 
   @media (max-width: 600px) {
     .lang-box { position: static; text-align: right; margin-bottom: 8px; }
+    .log-card { padding: 18px 16px; }
   }
 </style>
 </head>
@@ -252,7 +174,7 @@
       <a href="comic-motian.html">《魔天战争》</a>
     </div>
   </div>
-  <div class="nav-item"><a class="nav-btn" href="#">二创/粉丝图集</a></div>
+  <div class="nav-item"><a class="nav-btn" href="#">二创/粉丝同人集</a></div>
 </nav>
 
 <main>
@@ -261,25 +183,49 @@
     <p>欢迎来到莫尔菲欧大陆官方新闻与公告栏</p>
   </div>
 
-  <h2 class="section-title">创刊寄语 · 官方公告</h2>
+  <!-- 官方公告区：放大事、寄语、里程碑 -->
+  <h2 class="section-title">官方公告</h2>
+  <p class="section-sub">重大消息、企划声明与创刊寄语</p>
 
   <div class="letter-card">
-    <div class="date-tag">2026年12月18日</div>
-    <p>
-      您好！！！感谢您愿意打开并关注莫尔菲欧大陆！！！
-    </p>
-    <p>
-      如果您对莫尔菲欧感兴趣，请关注我的频道！！这是对我最大的支持和肯定！！！
-    </p>
+    <div class="date-tag">2026年12月18日 · 创刊寄语</div>
+    <p>您好！！！感谢您愿意打开并关注莫尔菲欧大陆！！！</p>
+    <p>如果您对莫尔菲欧感兴趣，请关注我的频道！！这是对我最大的支持和肯定！！！</p>
     <div class="letter-sign">
       —— 阿幸<br>
       <span>2026年12月18日</span>
     </div>
   </div>
 
-  <h2 class="section-title">后续更新日志</h2>
-  <div class="news-item">
-    <strong>【建站完成】</strong> 莫尔菲欧大陆官网初版上线，包含首页、官方新闻、工作室页面。后续将逐步开放角色资料库、背景设定、官方漫画与粉丝二创区。
+  <!-- 网页更新日志区：专属记录网站更新 -->
+  <h2 class="section-title">网页更新日志</h2>
+  <p class="section-sub">莫尔菲欧大陆官网自身的版本更新记录</p>
+
+  <div class="log-card">
+    <div class="news-meta">
+      <span class="date-tag">2026年12月19日</span>
+      <span class="tag-new">大更新</span>
+    </div>
+    <h3>资料库、工作室与官方漫画板块正式扩展</h3>
+    <p>莫尔菲欧大陆官网已完成第一阶段全面扩建，原本的单页介绍已升级为完整的世界观资料门户：</p>
+    <ul>
+      <li><strong>角色资料库：</strong>正式开放「莫尔菲欧大陆 → 三大家（兵家 / 法家 / 鬼家）」以及「海外其他大陆 → 克鲁斯大陆 → 暗袭组织」层级。</li>
+      <li><strong>角色档案入驻：</strong>雅威（天平 / 鬼家家长）、梅尔·拉德（博士 / 302创始人）、枫（302第2执行官）、阿幸（代号：黎 / 黎明组织第6执行官）、桉祁（大小姐 / 暗袭组织第16执行官）等档案已上线，并包含剧透折叠区。</li>
+      <li><strong>背景资料库：</strong>《混沌创世录》与《魔天战争》完整编年史已接入。</li>
+      <li><strong>莫尔菲欧工作室：</strong>正式成员与编外成员（太宜、果果、煎蛋）头像及档案已更新。</li>
+      <li><strong>官方漫画：</strong>《金色的牢笼》与《魔天战争》入口页及纯文字版正式上线，图文漫画版正在绘制筹备中。</li>
+    </ul>
+    <div class="preview-box">
+      <strong>下阶段预告：</strong>图文漫画绘制、更多海外大陆与组织档案、角色专属立绘，以及《魔天战争》更完整的事件分支资料。
+    </div>
+  </div>
+
+  <div class="log-card">
+    <div class="news-meta">
+      <span class="date-tag">2026年12月18日</span>
+    </div>
+    <h3>莫尔菲欧大陆官网初版上线</h3>
+    <p>初版网站搭建完成，包含首页、官方新闻、工作室页面，并在左下角加入了专属蜂巢纹理与深色科技背景。后续逐步开放角色资料库、背景设定、官方漫画与粉丝二创区。</p>
   </div>
 </main>
 
