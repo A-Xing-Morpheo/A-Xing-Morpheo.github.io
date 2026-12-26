@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>？？？ · 混沌阵营 | 莫尔菲欧大陆™</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Microsoft YaHei",sans-serif;color:#e8e8e8;min-height:100vh;position:relative;overflow-x:hidden;
+    background:
+      radial-gradient(circle at 50% 12%, rgba(110,70,180,.28), transparent 45%),
+      radial-gradient(circle at 12% 88%, rgba(40,20,70,.45), transparent 45%),
+      linear-gradient(135deg,#040306 0%,#090712 55%,#0d0b18 100%);
+  }
+  body::before{
+    content:"";position:fixed;left:-40px;bottom:-40px;width:420px;height:420px;opacity:.2;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z' fill='none' stroke='%239c7be0' stroke-width='1.2'/%3E%3Cpath d='M28 64 L56 80 L56 112 L28 128 L0 112 L0 80 Z' fill='none' stroke='%239c7be0' stroke-width='1.2'/%3E%3C/svg%3E");
+  }
+  header{text-align:center;padding:34px 20px 12px;position:relative;z-index:2}
+  header h1{font-size:30px;letter-spacing:4px;color:#fff;text-shadow:0 0 14px rgba(160,120,255,.45)}
+  header h1 span{font-size:14px;vertical-align:super;opacity:.8}
+  .lang-box{position:absolute;right:22px;top:26px;font-size:12px;color:#9fb0c3}
+  .lang-box select{margin-left:6px;background:#10141b;color:#d8e2ee;border:1px solid rgba(255,255,255,.18);border-radius:4px;padding:3px 6px;font-size:12px}
+
+  nav{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:18px 16px;
+    border-top:1px solid rgba(255,255,255,.12);
+    border-bottom:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.02);
+    position:relative;z-index:99;overflow:visible;
+  }
+  .nav-item{position:relative}
+  .nav-btn{
+    display:inline-block;padding:8px 14px;color:#d8e2ee;text-decoration:none;font-size:14px;
+    border:1px solid rgba(255,255,255,.14);border-radius:4px;background:rgba(0,0,0,.35);
+    cursor:pointer;transition:.2s;
+  }
+  .nav-btn:hover{color:#fff;border-color:rgba(170,130,255,.65);box-shadow:0 0 10px rgba(150,100,255,.3)}
+  .dropdown{
+    display:none;position:absolute;left:0;top:100%;min-width:160px;margin-top:6px;
+    background:#10141b;border:1px solid rgba(255,255,255,.16);border-radius:4px;z-index:999;overflow:hidden;
+  }
+  .dropdown a{display:block;padding:9px 12px;font-size:13px;color:#c7d3e0;text-decoration:none}
+  .dropdown a:hover{background:rgba(150,100,255,.16);color:#fff}
+  .nav-item:hover .dropdown,.nav-item:focus-within .dropdown{display:block}
+
+  main{max-width:780px;margin:0 auto;padding:40px 22px 80px;position:relative;z-index:2}
+  .back-link{display:inline-block;margin-bottom:16px;color:#c9b3ff;text-decoration:none;font-size:14px}
+  .back-link:hover{text-decoration:underline}
+
+  .page-title{text-align:center;margin-bottom:20px}
+  .page-title h2{font-size:28px;color:#fff;letter-spacing:4px;margin-bottom:6px;text-shadow:0 0 16px rgba(150,100,255,.45)}
+  .page-title p{font-size:13px;color:#a89bc9;letter-spacing:2px}
+  .page-note{text-align:center;font-size:13px;color:#8f83b0;margin-bottom:26px;line-height:1.8}
+
+  .group-label{
+    margin:24px 0 14px;font-size:14px;color:#c9b3ff;letter-spacing:2px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .group-label::after{
+    content:"";flex:1;height:1px;background:linear-gradient(90deg, rgba(190,140,255,.35), transparent);
+  }
+
+  .chaos-list{display:flex;flex-direction:column;gap:14px}
+
+  .chaos-card{
+    position:relative;display:flex;gap:16px;align-items:center;
+    padding:16px 20px;text-decoration:none;color:#e8e0ff;
+    border:1px solid rgba(160,120,255,.38);
+    background:rgba(18,12,32,.72);
+    backdrop-filter:blur(8px);
+    border-radius:10px;overflow:hidden;transition:.22s;
+  }
+  .chaos-card:hover{
+    border-color:rgba(210,180,255,.85);
+    background:rgba(30,16,52,.85);
+    box-shadow:0 0 20px rgba(160,100,255,.32);
+    transform:translateY(-2px);
+  }
+  .chaos-card.angel-card{border-color:rgba(255,220,150,.45)}
+  .chaos-card.angel-card:hover{border-color:rgba(255,230,170,.85);box-shadow:0 0 22px rgba(255,210,130,.25)}
+  .chaos-card.protected{border-color:rgba(210,170,255,.65);box-shadow:0 0 22px rgba(140,70,230,.26)}
+
+  .chaos-thumb{
+    width:74px;height:74px;flex:none;
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;letter-spacing:2px;color:#d9c7ff;
+    border:1px solid rgba(180,140,255,.45);
+    background:rgba(0,0,0,.42);
+    border-radius:8px;
+    text-shadow:0 0 10px rgba(170,120,255,.65);
+  }
+  .angel-card .chaos-thumb{color:#ffe6b0;border-color:rgba(255,220,150,.5);text-shadow:0 0 10px rgba(255,220,150,.65)}
+  .p-high-card .chaos-thumb{background:repeating-linear-gradient(0deg, rgba(190,140,255,.14) 0 2px, transparent 2px 5px), rgba(0,0,0,.55)}
+  .p-low-card .chaos-thumb{background:radial-gradient(circle at 50% 40%, rgba(220,230,255,.16), rgba(0,0,0,.42))}
+
+  .chaos-info{flex:1;min-width:180px}
+  .chaos-info h3{font-size:18px;color:#fff;letter-spacing:2px;margin-bottom:3px}
+  .chaos-info .code{font-size:12px;color:#c3a8ff;display:block;margin-bottom:4px}
+  .chaos-info p{font-size:13px;line-height:1.7;color:#c9bde0}
+
+  footer{text-align:center;padding:24px 16px 40px;font-size:12px;color:#6f7f91;border-top:1px solid rgba(255,255,255,.08)}
+  @media(max-width:600px){
+    .lang-box{position:static;text-align:right;margin-bottom:8px}
+    .chaos-card{padding:14px}
+    .chaos-thumb{width:60px;height:60px;font-size:15px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="lang-box">Language: <select><option>中文（简体）</option><option>English (Coming Soon)</option></select></div>
+  <h1>莫尔菲欧大陆<span>™</span></h1>
+</header>
+<nav>
+  <div class="nav-item"><a class="nav-btn" href="index.html">首页</a></div>
+  <div class="nav-item"><a class="nav-btn" href="news.html">官方新闻</a></div>
+  <div class="nav-item"><a class="nav-btn" href="studio.html">工作室</a></div>
+  <div class="nav-item">
+    <span class="nav-btn">内容资料 ▾</span>
+    <div class="dropdown">
+      <a href="characters.html">角色</a>
+      <a href="lore.html">背景</a>
+      <a href="settings.html">设定</a>
+    </div>
+  </div>
+  <div class="nav-item">
+    <span class="nav-btn">官方漫画 ▾</span>
+    <div class="dropdown">
+      <a href="comic-goldencage.html">《金色的牢笼》</a>
+      <a href="comic-motian.html">《魔天战争》</a>
+    </div>
+  </div>
+  <div class="nav-item"><a class="nav-btn" href="fanart.html">二创/粉丝同人集</a></div>
+</nav>
+
+<main>
+  <a class="back-link" href="characters.html">← 返回大陆选择</a>
+  <div class="page-title">
+    <h2>？？？ · 混沌阵营</h2>
+    <p>UNKNOWN / CHAOS FACTION · LOCKED ARCHIVE</p>
+  </div>
+  <p class="page-note">
+    全部档案处于未解锁状态。<br>
+    混沌天使 1 位 · 混沌使者 11 位（第11位防护等级异常）
+  </p>
+
+  <div class="group-label">混沌天使</div>
+  <div class="chaos-list">
+    <a class="chaos-card angel-card" href="char-chaos-angel.html">
+      <div class="chaos-thumb">？？？</div>
+      <div class="chaos-info">
+        <h3>？？？ · 混沌天使</h3>
+        <span class="code">观测体 #00 ｜ 权限未解锁</span>
+        <p>祂跟天使几乎没有任何区别，但力量却如同来自深渊的恶魔……</p>
+      </div>
+    </a>
+  </div>
+
+  <div class="group-label">混沌使者 · 11 位</div>
+  <div class="chaos-list">
+
+    <a class="chaos-card p-high-card" href="char-chaos.html?id=01">
+      <div class="chaos-thumb">？？？</div>
+      <div class="chaos-info">
+        <h3>？？？ <small style="color:#b99ce6;font-size:12px;">#01</small></h3>
+        <span class="code">高密度粒子侵蚀 ｜ 观测受阻</span>
+        <p>信号几乎被混沌吞没，记录全部乱码。</p>
+      </div>
+    </a>
+
+    <a class="chaos-card" href="char-chaos.html?id=02">
+      <div class="chaos-thumb">？？？</div>
+      <div class="chaos-info">
+        <h3>？？？ <small style="color:#b99ce6;font-size:12px;">#02</small></h3>
+        <span class="code">伪天界符文残留 ｜ 被混沌覆盖</span>
+        <p>铭文与深渊乱码交替跳变，无法稳定读取。</p>
+      </div>
+    </a>
+
+    <a class="chaos-card p-low-card" href="char-chaos.html?id=03">
+      <div class="chaos-thumb">？？？</div>
+      <div class="chaos-info">
+        <h3>？？？ <small style="color:#b99ce6;font-size:12px;">#03</small></h3>
+        <span class="code">低粒子 ｜ 银白残影</span>
+        <p>隐约显现出近似洁白的轮廓，但下一秒又消失。</p>
+      </div>
+    </a>
+
+    <a class="chaos-card p-high-card" href="char-chaos.html?id=04">
+      <div class="chaos-thumb">？？？</div>
+      <div class="chaos-info">
+        <h3>？？？ <small style="color:#b99ce6;font-size:12px;">#04</small></h3>
+        <span class="code">深渊杂音激增 ｜ 危险标记</span>
+        <p>只剩低语与金属摩擦声，字迹被染成暗红。</p>
+      </div>
+    </a>
+
+    <a class="chaos-card" href="char-chaos.html?id=05">
+      <div class="chaos-thumb">？？？</div>
+      <div class="chaos-info">
+        <h3>？？？ <small style="color:#b99ce6;font-size:12px;">#05</small></h3>
+        <span class="code">情感波动干扰 ｜ 领域不稳</span>
+        <p>记录随观测者情绪扭曲，无法形成固定文字。</p>
+      </div>
+    </a>
+
+    <a class="chaos-card p-low-card" href="char-chaos.html?id=06">
+      <div class="chaos-thumb">？？？</div>
+      <div class="chaos-info">
+        <h3>？？？ <small style="color:#b99ce6;font-size:12px;">#06</small></h3>
+        <span class="code">信号断续 ｜ 页面残缺</span>
+        <p>档案像被撕掉大半，无法判断其立场与经历。</p>
+      </div>
+    </a>
+
+    <a class="chaos-card p-high-card" href="char-chaos.html?id=07">
+      <div class="chaos-thumb">？？？</div>
+      <div class="chaos-info">
+        <h3>？？？ <small style="color:#b99ce6;font-size:12px;">#07</small></h3>
+        <span class="code">狂暴领域残留 ｜ 饮血读数极高</span>
+        <p>偶尔闪过战斗与失控的画面碎片。</p>
+      </div>
+    </a>
+
+    <a class="chaos-card" href="char-chaos.html?id=08">
+      <div class="chaos-thumb">？？？</div>
+      <div class="chaos-info">
+        <h3>？？？ <small style="color:#b99ce6;font-size:12px;">#08</small></h3>
+        <span class="code">双加密 ｜ 天界铭文 + 深渊密文</span>
+        <p>强行读取只会得到乱码。</p>
+      </div>
+    </a>
+
+    <a class="chaos-card p-low-card" href="char-chaos.html?id=09">
+      <div class="chaos-thumb">？？？</div>
+      <div class="chaos-info">
+        <h3>？？？ <small style="color:#b99ce6;font-size:12px;">#09</small></h3>
+        <span class="code">静默型 ｜ 几乎无粒子外泄</span>
+        <p>安静得不像混沌使者，真实危险度未知。</p>
+      </div>
+    </a>
+
+    <a class="chaos-card p-high-card" href="char-chaos.html?id=10">
+      <div class="chaos-thumb">？？？</div>
+      <div class="chaos-info">
+        <h3>？？？ <small style="color:#b99ce6;font-size:12px;">#10</small></h3>
+        <span class="code">多重屏障 ｜ 观测被刻意阻断</span>
+        <p>存在外力干预痕迹，完整档案暂不可读取。</p>
+      </div>
+    </a>
+
+    <a class="chaos-card protected" href="char-chaos-axing.html">
+      <div class="chaos-thumb">？？？</div>
+      <div class="chaos-info">
+        <h3>？？？ <small style="color:#d8b4ff;font-size:12px;">#11 · 最后一位 · 防护异常</small></h3>
+        <span class="code">加密等级最高 ｜ 疑似被特意保护</span>
+        <p>混沌粒子远高于正常值，像有人刻意阻断外界窥探……</p>
+      </div>
+    </a>
+
+  </div>
+</main>
+<footer>© 2026 Morpheo Continent | A-Xing. All rights reserved.</footer>
+</body>
+</html>
