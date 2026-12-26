@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>天界 · 角色资料 | 莫尔菲欧大陆™</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Microsoft YaHei",sans-serif;color:#f1f5f9;min-height:100vh;position:relative;overflow-x:hidden;
+    background:
+      radial-gradient(circle at 50% 8%, rgba(255,235,180,.22), transparent 45%),
+      radial-gradient(circle at 15% 85%, rgba(170,200,255,.16), transparent 45%),
+      linear-gradient(135deg,#07080b 0%,#0d1016 55%,#141922 100%);
+  }
+  body::before{
+    content:"";position:fixed;left:-40px;bottom:-40px;width:420px;height:420px;opacity:.22;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z' fill='none' stroke='%23d8cba6' stroke-width='1.2'/%3E%3Cpath d='M28 64 L56 80 L56 112 L28 128 L0 112 L0 80 Z' fill='none' stroke='%23d8cba6' stroke-width='1.2'/%3E%3C/svg%3E");
+  }
+  header{text-align:center;padding:34px 20px 12px;position:relative;z-index:2}
+  header h1{font-size:30px;letter-spacing:4px;color:#fff;text-shadow:0 0 14px rgba(255,230,160,.4)}
+  header h1 span{font-size:14px;vertical-align:super;opacity:.8}
+  .lang-box{position:absolute;right:22px;top:26px;font-size:12px;color:#b9c3d3}
+  .lang-box select{margin-left:6px;background:#10141b;color:#d8e2ee;border:1px solid rgba(255,255,255,.18);border-radius:4px;padding:3px 6px;font-size:12px}
+
+  nav{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:18px 16px;
+    border-top:1px solid rgba(255,255,255,.12);
+    border-bottom:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.02);
+    position:relative;z-index:99;overflow:visible;
+  }
+  .nav-item{position:relative}
+  .nav-btn{
+    display:inline-block;padding:8px 14px;color:#d8e2ee;text-decoration:none;font-size:14px;
+    border:1px solid rgba(255,255,255,.14);border-radius:4px;background:rgba(0,0,0,.35);
+    cursor:pointer;transition:.2s;
+  }
+  .nav-btn:hover{color:#fff;border-color:rgba(255,225,150,.65);box-shadow:0 0 10px rgba(255,220,140,.25)}
+  .dropdown{
+    display:none;position:absolute;left:0;top:100%;min-width:160px;margin-top:6px;
+    background:#10141b;border:1px solid rgba(255,255,255,.16);border-radius:4px;z-index:999;overflow:hidden;
+  }
+  .dropdown a{display:block;padding:9px 12px;font-size:13px;color:#c7d3e0;text-decoration:none}
+  .dropdown a:hover{background:rgba(255,225,150,.12);color:#fff}
+  .nav-item:hover .dropdown,.nav-item:focus-within .dropdown{display:block}
+
+  main{max-width:820px;margin:0 auto;padding:40px 22px 80px;position:relative;z-index:2}
+  .back-link{display:inline-block;margin-bottom:16px;color:#ffe6a8;text-decoration:none;font-size:14px}
+  .back-link:hover{text-decoration:underline}
+
+  .page-title{text-align:center;margin-bottom:28px}
+  .page-title h2{font-size:28px;color:#fff;letter-spacing:4px;margin-bottom:6px;text-shadow:0 0 16px rgba(255,225,150,.4)}
+  .page-title p{font-size:13px;color:#b9c4d4;letter-spacing:2px}
+
+  .char-list{display:flex;flex-direction:column;gap:18px}
+  .char-card{
+    display:flex;gap:20px;align-items:center;padding:20px 22px;
+    text-decoration:none;color:#f2efe6;
+    border:1px solid rgba(255,225,150,.36);
+    background:rgba(16,18,24,.76);
+    backdrop-filter:blur(8px);
+    border-radius:12px;transition:.24s;
+    box-shadow:0 0 22px rgba(255,220,130,.1);
+  }
+  .char-card:hover{
+    border-color:rgba(255,235,180,.85);
+    background:rgba(28,26,20,.82);
+    box-shadow:0 0 26px rgba(255,220,130,.26);
+    transform:translateY(-2px);
+  }
+  .char-thumb{
+    width:116px;height:126px;flex:none;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    font-size:26px;letter-spacing:3px;color:#f3e3b5;
+    border:1px solid rgba(255,225,150,.5);
+    background:rgba(0,0,0,.42);
+    border-radius:10px;overflow:hidden;
+    text-shadow:0 0 14px rgba(255,225,150,.6);
+  }
+  .char-thumb img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+  .char-info h3{font-size:22px;color:#fff;margin-bottom:4px;letter-spacing:2px}
+  .char-info .code{font-size:12.5px;color:#ffe49e;margin-bottom:8px;display:block;letter-spacing:1px}
+  .char-info p{font-size:13.8px;line-height:1.85;color:#d8d4c6}
+
+  .lock-banner{
+    margin-top:22px;padding:14px 18px;text-align:center;
+    border:1px dashed rgba(255,225,150,.35);
+    background:rgba(255,225,150,.04);
+    border-radius:10px;font-size:13px;color:#dfd5b8;line-height:1.8;
+  }
+
+  footer{text-align:center;padding:24px 16px 40px;font-size:12px;color:#6f7f91;border-top:1px solid rgba(255,255,255,.08)}
+  @media(max-width:600px){
+    .lang-box{position:static;text-align:right;margin-bottom:8px}
+    .char-card{flex-direction:column;align-items:flex-start;padding:18px}
+    .char-thumb{width:96px;height:106px;font-size:22px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="lang-box">Language: <select><option>中文（简体）</option><option>English (Coming Soon)</option></select></div>
+  <h1>莫尔菲欧大陆<span>™</span></h1>
+</header>
+<nav>
+  <div class="nav-item"><a class="nav-btn" href="index.html">首页</a></div>
+  <div class="nav-item"><a class="nav-btn" href="news.html">官方新闻</a></div>
+  <div class="nav-item"><a class="nav-btn" href="studio.html">工作室</a></div>
+  <div class="nav-item">
+    <span class="nav-btn">内容资料 ▾</span>
+    <div class="dropdown">
+      <a href="characters.html">角色</a>
+      <a href="lore.html">背景</a>
+      <a href="#">设定</a>
+    </div>
+  </div>
+  <div class="nav-item">
+    <span class="nav-btn">官方漫画 ▾</span>
+    <div class="dropdown">
+      <a href="comic-goldencage.html">《金色的牢笼》</a>
+      <a href="comic-motian.html">《魔天战争》</a>
+    </div>
+  </div>
+  <div class="nav-item"><a class="nav-btn" href="fanart.html">二创/粉丝同人集</a></div>
+</nav>
+
+<main>
+  <a class="back-link" href="characters.html">← 返回大陆选择</a>
+  <div class="page-title">
+    <h2>天界</h2>
+    <p>HEAVEN REALM</p>
+  </div>
+
+  <div class="char-list">
+    <a class="char-card" href="char-michael.html">
+      <div class="char-thumb">？？？</div>
+      <div class="char-info">
+        <h3>米迦勒</h3>
+        <span class="code">代号：无 ｜ 大天使长 / 天界军团领导者</span>
+        <p>年龄：？？？ ｜ 性别：？？？ ｜ 种族：？？？<br>
+        特征：？？？ ｜ 特殊能力：？？？<br>
+        ※ 天界文字目前尚无法翻译，完整档案暂不可读取。</p>
+      </div>
+    </a>
+  </div>
+
+  <div class="lock-banner">
+    【天界观测权限：未解锁】<br>
+    更多天使档案与米迦勒的完整信息，将在十万粉里程碑后逐步开放。
+  </div>
+</main>
+<footer>© 2026 Morpheo Continent | A-Xing. All rights reserved.</footer>
+</body>
+</html>
