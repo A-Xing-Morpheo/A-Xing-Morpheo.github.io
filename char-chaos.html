@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>？？？ | 混沌使者 · 莫尔菲欧大陆™</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Microsoft YaHei",sans-serif;color:#e8e8e8;min-height:100vh;position:relative;overflow-x:hidden;
+    background:
+      radial-gradient(circle at 50% 10%, rgba(120,70,200,.28), transparent 45%),
+      radial-gradient(circle at 15% 85%, rgba(30,15,60,.5), transparent 45%),
+      linear-gradient(135deg,#040306 0%,#090712 55%,#0d0b18 100%);
+  }
+  body.p-high::before, body.p-mid::before, body.p-low::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+  }
+  body.p-high::before{
+    background:
+      repeating-linear-gradient(0deg, rgba(180,120,255,.08) 0 2px, transparent 2px 5px),
+      radial-gradient(circle at 20% 30%, rgba(180,120,255,.2), transparent 38%),
+      radial-gradient(circle at 80% 70%, rgba(90,140,255,.16), transparent 36%);
+  }
+  body.p-mid::before{
+    background:
+      radial-gradient(circle at 25% 30%, rgba(170,120,255,.15), transparent 38%),
+      radial-gradient(circle at 78% 72%, rgba(90,140,255,.1), transparent 36%);
+  }
+  body.p-low::before{
+    background:
+      radial-gradient(circle at 50% 18%, rgba(200,210,235,.1), transparent 40%);
+  }
+
+  header{text-align:center;padding:34px 20px 12px;position:relative;z-index:2}
+  header h1{font-size:30px;letter-spacing:4px;color:#fff;text-shadow:0 0 14px rgba(160,120,255,.45)}
+  header h1 span{font-size:14px;vertical-align:super;opacity:.8}
+  .lang-box{position:absolute;right:22px;top:26px;font-size:12px;color:#9fb0c3}
+  .lang-box select{margin-left:6px;background:#10141b;color:#d8e2ee;border:1px solid rgba(255,255,255,.18);border-radius:4px;padding:3px 6px;font-size:12px}
+
+  nav{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:18px 16px;
+    border-top:1px solid rgba(255,255,255,.12);
+    border-bottom:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.02);
+    position:relative;z-index:99;overflow:visible;
+  }
+  .nav-item{position:relative}
+  .nav-btn{
+    display:inline-block;padding:8px 14px;color:#d8e2ee;text-decoration:none;font-size:14px;
+    border:1px solid rgba(255,255,255,.14);border-radius:4px;background:rgba(0,0,0,.35);
+    cursor:pointer;transition:.2s;
+  }
+  .nav-btn:hover{color:#fff;border-color:rgba(170,130,255,.65);box-shadow:0 0 10px rgba(150,100,255,.3)}
+  .dropdown{
+    display:none;position:absolute;left:0;top:100%;min-width:160px;margin-top:6px;
+    background:#10141b;border:1px solid rgba(255,255,255,.16);border-radius:4px;z-index:999;overflow:hidden;
+  }
+  .dropdown a{display:block;padding:9px 12px;font-size:13px;color:#c7d3e0;text-decoration:none}
+  .dropdown a:hover{background:rgba(150,100,255,.16);color:#fff}
+  .nav-item:hover .dropdown,.nav-item:focus-within .dropdown{display:block}
+
+  main{max-width:860px;margin:0 auto;padding:36px 22px 80px;position:relative;z-index:2}
+  .back-link{display:inline-block;margin-bottom:16px;color:#c9b3ff;text-decoration:none;font-size:14px}
+  .back-link:hover{text-decoration:underline}
+
+  .profile-top{
+    position:relative;display:flex;gap:24px;align-items:center;flex-wrap:wrap;
+    padding:24px;border:1px solid rgba(180,130,255,.45);
+    background:rgba(18,12,32,.76);backdrop-filter:blur(8px);
+    border-radius:12px;margin-bottom:24px;overflow:hidden;
+    box-shadow:0 0 26px rgba(110,60,200,.2);
+  }
+  .profile-img{
+    width:150px;height:165px;flex:none;
+    display:flex;align-items:center;justify-content:center;
+    font-size:32px;letter-spacing:5px;color:#e2d4ff;
+    border:1px solid rgba(190,150,255,.55);
+    background:rgba(0,0,0,.45);
+    border-radius:10px;overflow:hidden;
+    text-shadow:0 0 16px rgba(180,130,255,.75);
+    z-index:1;
+  }
+  .profile-head{flex:1;min-width:220px;z-index:1}
+  .profile-head h2{font-size:30px;color:#fff;margin-bottom:6px;letter-spacing:4px}
+  .profile-head .sub{color:#c9b3ff;font-size:14px;margin-bottom:12px;letter-spacing:1px}
+  .meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;font-size:13.8px;color:#d8d2e8;line-height:1.8}
+  .meta-grid span strong{color:#fff}
+
+  .block{
+    position:relative;padding:22px 24px;margin-bottom:22px;
+    border:1px solid rgba(170,120,255,.32);
+    background:rgba(18,12,32,.68);backdrop-filter:blur(8px);
+    border-radius:10px;
+  }
+  .block h3{
+    font-size:18px;color:#decbff;margin-bottom:12px;
+    border-left:3px solid rgba(190,140,255,.85);padding-left:10px;
+  }
+  .block p{font-size:14.8px;line-height:2;color:#e4dcf5;text-indent:2em;margin-bottom:12px}
+  .block p:last-child{margin-bottom:0}
+
+  .corrupted{
+    position:relative;padding:24px 26px;margin-bottom:22px;
+    border:1px dashed rgba(205,160,255,.55);
+    background:rgba(8,4,18,.88);
+    border-radius:10px;
+    font-family:Consolas,"Courier New",monospace;
+    font-size:14.5px;line-height:2;color:#e0d0ff;
+    overflow:hidden;
+    box-shadow:inset 0 0 34px rgba(120,55,220,.28);
+  }
+  .corrupted .noise-line{
+    font-size:11px;color:rgba(200,150,255,.68);letter-spacing:1.8px;
+    white-space:nowrap;overflow:hidden;margin-bottom:10px;
+  }
+  .corrupted .rune-line{
+    margin:12px 0;color:#fff0c8;letter-spacing:3px;font-size:14.5px;
+    text-shadow:0 0 10px rgba(255,230,160,.45);
+    word-break:break-all;
+  }
+  .corrupted .void{
+    margin-top:12px;color:#c5b2ee;text-indent:2em;
+  }
+
+  .lock-note{
+    margin-top:24px;padding:16px 20px;
+    border:1px solid rgba(255,210,120,.32);
+    background:rgba(255,210,120,.04);
+    border-radius:8px;font-size:13.5px;line-height:1.9;color:#e6d8b8;
+    text-align:center;
+  }
+
+  footer{text-align:center;padding:24px 16px 40px;font-size:12px;color:#6f7f91;border-top:1px solid rgba(255,255,255,.08)}
+  @media(max-width:600px){
+    .lang-box{position:static;text-align:right;margin-bottom:8px}
+    .profile-top{padding:18px}
+    .profile-img{width:120px;height:132px;font-size:26px}
+    .block,.corrupted{padding:18px 16px}
+  }
+</style>
+</head>
+<body class="p-mid">
+<header>
+  <div class="lang-box">Language: <select><option>中文（简体）</option><option>English (Coming Soon)</option></select></div>
+  <h1>莫尔菲欧大陆<span>™</span></h1>
+</header>
+<nav>
+  <div class="nav-item"><a class="nav-btn" href="index.html">首页</a></div>
+  <div class="nav-item"><a class="nav-btn" href="news.html">官方新闻</a></div>
+  <div class="nav-item"><a class="nav-btn" href="studio.html">工作室</a></div>
+  <div class="nav-item">
+    <span class="nav-btn">内容资料 ▾</span>
+    <div class="dropdown">
+      <a href="characters.html">角色</a>
+      <a href="lore.html">背景</a>
+      <a href="settings.html">设定</a>
+    </div>
+  </div>
+  <div class="nav-item">
+    <span class="nav-btn">官方漫画 ▾</span>
+    <div class="dropdown">
+      <a href="comic-goldencage.html">《金色的牢笼》</a>
+      <a href="comic-motian.html">《魔天战争》</a>
+    </div>
+  </div>
+  <div class="nav-item"><a class="nav-btn" href="fanart.html">二创/粉丝同人集</a></div>
+</nav>
+
+<main>
+  <a class="back-link" href="chaos.html">← 返回混沌阵营</a>
+
+  <div class="profile-top">
+    <div class="profile-img">？？？</div>
+    <div class="profile-head">
+      <h2>？？？</h2>
+      <div class="sub" id="sub-title">混沌使者 · 观测体 #01 · 权限未解锁</div>
+      <div class="meta-grid">
+        <span><strong>名字：</strong>？？？</span>
+        <span><strong>代号：</strong>？？？</span>
+        <span><strong>年龄：</strong>？？？</span>
+        <span><strong>性别：</strong>？？？</span>
+        <span><strong>阵营：</strong>？？？</span>
+        <span><strong>种族：</strong>？？？</span>
+        <span><strong>武器：</strong>？？？</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>特征</h3>
+    <p id="feature-text">？？？</p>
+  </div>
+
+  <div class="block">
+    <h3>特殊能力</h3>
+    <p id="ability-text">？？？</p>
+  </div>
+
+  <div class="corrupted">
+    <div class="noise-line" id="noise-line">░░▒▒▓▓ ██▓▒░ 混沌粒子干扰中 ░▒▓█</div>
+    <div style="color:#f4ebff;text-indent:2em;">背景：</div>
+    <div class="rune-line" id="rune-line">✦ ✧ ✦ ᚢᚾᚲᚾᛟᚹᚾ ✦ ✧ ✦</div>
+    <div class="void" id="bg-text">
+      （以下所有内容都没法正常查看…上面似乎还有混沌的粒子……）
+    </div>
+  </div>
+
+  <div class="lock-note" id="lock-note">
+    【混沌观测权限：未解锁】<br>
+    真名、真身与完整档案暂不可读取。
+  </div>
+</main>
+
+<footer>© 2026 Morpheo Continent | A-Xing. All rights reserved.</footer>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  let id = params.get("id") || "01";
+  id = id.padStart(2, "0");
+
+  const data = {
+    "01": {
+      p: "high",
+      sub: "混沌使者 · 观测体 #01 · 高密度粒子侵蚀",
+      noise: "░░▒▒▓▓ ██▓▒░ 混沌粒子浓度 96% ░▒▓█ ░▒▒▓ 信号几乎被吞没 ░▒▓█",
+      rune: "✦ ᚲᚺᚨᛟᛋ ✦ ᚨᛒᛃᛋᛋ ✦ ᚾᛟ ᚱᛖᚲᛟᚱᛞ ✦",
+      bg: "（以下所有内容都没法正常查看…上面似乎还有混沌的粒子……）",
+      lock: "【混沌观测权限：未解锁】<br>该观测体周围粒子浓度异常，所有记录均被吞没。"
+    },
+    "02": {
+      p: "mid",
+      sub: "混沌使者 · 观测体 #02 · 伪天界符文干扰",
+      noise: "✦ ✧ ✦ 检测到天界铭文残留 ✦ 但被混沌物质覆盖 ✦ ✧ ✦",
+      rune: "✦ ᛗᛁᚲᚺᚨᛖᛚ? ✦ ᚹᚨᛁᛏᛁᚾᚷ? ✦ ᚢᚾᚲᚾᛟᚹᚾ ✦",
+      bg: "（文字在天使铭文与深渊乱码之间反复跳变，无法稳定读取……）",
+      lock: "【混沌观测权限：未解锁】<br>疑似与天界存在某种被抹除的联系。"
+    },
+    "03": {
+      p: "low",
+      sub: "混沌使者 · 观测体 #03 · 低粒子 / 银白残影",
+      noise: "░▒░ 信号较稳定……检测到微弱的银白色残影 ░▒░",
+      rune: "✦ ᛋᛁᛚᚡᛖᚱ ✦ ᛚᛁᚷᚺᛏ ✦ ᚢᚾᚲᚾᛟᚹᚾ ✦",
+      bg: "（粒子很少，隐约像是要显现出使徒般的洁白羽翼，但下一秒又消失。）",
+      lock: "【混沌观测权限：未解锁】<br>该个体似乎接近某种“进化”临界点。"
+    },
+    "04": {
+      p: "high",
+      sub: "混沌使者 · 观测体 #04 · 深渊杂音 / 危险标记",
+      noise: "░░▒▒▓▓ 警告 ░▒▓█ 深渊杂音激增 ░░▒▒▓▓ 建议中止观测 ░▒▓█",
+      rune: "✦ ᚨᛒᛃᛋᛋ ✦ ᛒᛚᛟᛟᛞ ✦ ᚲᚺᚨᛟᛋ ✦",
+      bg: "（记录里只剩下低语、笑声与金属摩擦声，所有字迹都被染成暗红。）",
+      lock: "【混沌观测权限：未解锁】<br>危险等级偏高，完整档案暂不可读取。"
+    },
+    "05": {
+      p: "mid",
+      sub: "混沌使者 · 观测体 #05 · 情感波动干扰",
+      noise: "░▒▒▓ 情绪读数不稳定 ░▒▓█ 混沌领域出现波动 ░▒▓",
+      rune: "✦ ᛖᛗᛟᛏᛁᛟᚾ ✦ ᚢᚾᛋᛏᚨᛒᛚᛖ ✦ ᚲᚺᚨᛟᛋ ✦",
+      bg: "（以下内容随观测者情绪变化而扭曲，无法形成固定文字……）",
+      lock: "【混沌观测权限：未解锁】<br>情感与混沌领域高度绑定，记录极不稳定。"
+    },
+    "06": {
+      p: "low",
+      sub: "混沌使者 · 观测体 #06 · 信号断续",
+      noise: "░▒ 信号间歇性恢复 ░▒▓ 大部分页面缺失 ░▒",
+      rune: "✦ ᚠᚱᚨᚷᛗᛖᚾᛏ ✦ ᚢᚾᚲᚾᛟᚹᚾ ✦",
+      bg: "（以下内容残缺不全，像是被人为撕掉了大半页档案……）",
+      lock: "【混沌观测权限：未解锁】<br>记录残缺，无法判断其立场与经历。"
+    },
+    "07": {
+      p: "high",
+      sub: "混沌使者 · 观测体 #07 · 狂暴领域残留",
+      noise: "░▒▓█ 检测到“饮血”开启残留 ░▒▓█ 杀戮欲望读数极高 ░▒▓█",
+      rune: "✦ ᛒᛚᛟᛟᛞ ✦ ᚱᚨᚷᛖ ✦ ᚲᚺᚨᛟᛋ ✦",
+      bg: "（背景被大片暗色混沌覆盖，偶尔闪过战斗与失控的画面碎片……）",
+      lock: "【混沌观测权限：未解锁】<br>疑似曾多次进入极端战斗状态。"
+    },
+    "08": {
+      p: "mid",
+      sub: "混沌使者 · 观测体 #08 · 符文加密",
+      noise: "✦ ✧ 天界铭文 + 深渊密文双重加密 ✧ ✦",
+      rune: "✦ ᛋᛖᚨᛚ ✦ ᚺᛁᛞᛞᛖᚾ ✦ ᚢᚾᚲᚾᛟᚹᚾ ✦",
+      bg: "（所有文字都被一层未知密文锁住，强行读取只会得到乱码。）",
+      lock: "【混沌观测权限：未解锁】<br>加密层级较高，暂不可破译。"
+    },
+    "09": {
+      p: "low",
+      sub: "混沌使者 · 观测体 #09 · 静默型",
+      noise: "░ 信号异常安静 ░ 几乎没有混沌粒子外泄 ░",
+      rune: "✦ ᛋᛁᛚᛖᚾᛏ ✦ ᚢᚾᚲᚾᛟᚹᚾ ✦",
+      bg: "（太安静了……安静得不像混沌使者，仿佛所有力量都被收进了体内。）",
+      lock: "【混沌观测权限：未解锁】<br>表面粒子极少，真实危险度未知。"
+    },
+    "10": {
+      p: "high",
+      sub: "混沌使者 · 观测体 #10 · 被多重屏障覆盖",
+      noise: "░░▒▒▓▓ 多重屏障 ░▒▓█ 观测被刻意阻断 ░▒▓█",
+      rune: "✦ ᚲᚺᚨᛟᛋ ✦ ᛈᚱᛟᛏᛖᚲᛏ ✦ ᚢᚾᚲᚾᛟᚹᚾ ✦",
+      bg: "（粒子比普通使者更密集，像是有一层额外的屏障在遮挡视线……）",
+      lock: "【混沌观测权限：未解锁】<br>存在外力干预痕迹，完整档案暂不可读取。"
+    }
+  };
+
+  const item = data[id] || data["01"];
+  document.body.className = "p-" + item.p;
+  document.title = "？？？ | 混沌使者 #" + id + " · 莫尔菲欧大陆™";
+  document.getElementById("sub-title").textContent = item.sub;
+  document.getElementById("noise-line").textContent = item.noise;
+  document.getElementById("rune-line").textContent = item.rune;
+  document.getElementById("bg-text").textContent = item.bg;
+  document.getElementById("lock-note").innerHTML = item.lock;
+</script>
+</body>
+</html>
