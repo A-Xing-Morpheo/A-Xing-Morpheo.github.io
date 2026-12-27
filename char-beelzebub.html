@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>别西卜 | 角色档案 · 莫尔菲欧大陆™</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei",sans-serif;color:#f6f2e8;min-height:100vh;position:relative;overflow-x:hidden;background:radial-gradient(circle at 50% 8%, rgba(245,238,220,.22), transparent 45%),radial-gradient(circle at 12% 88%, rgba(90,82,68,.32), transparent 45%),linear-gradient(135deg,#070706 0%,#11100d 55%,#181612 100%)}
+  body::before{content:"";position:fixed;left:-40px;bottom:-40px;width:420px;height:420px;opacity:.22;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z' fill='none' stroke='%23dcd2bc' stroke-width='1.2'/%3E%3Cpath d='M28 64 L56 80 L56 112 L28 128 L0 112 L0 80 Z' fill='none' stroke='%23dcd2bc' stroke-width='1.2'/%3E%3C/svg%3E")}
+  header{text-align:center;padding:34px 20px 12px;position:relative;z-index:2}
+  header h1{font-size:30px;letter-spacing:4px;color:#fff;text-shadow:0 0 14px rgba(245,235,210,.4)}
+  header h1 span{font-size:14px;vertical-align:super;opacity:.8}
+  .lang-box{position:absolute;right:22px;top:26px;font-size:12px;color:#d2cbbd}
+  .lang-box select{margin-left:6px;background:#10141b;color:#d8e2ee;border:1px solid rgba(255,255,255,.18);border-radius:4px;padding:3px 6px;font-size:12px}
+  nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:18px 16px;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.02);position:relative;z-index:99;overflow:visible}
+  .nav-item{position:relative}
+  .nav-btn{display:inline-block;padding:8px 14px;color:#eae5da;text-decoration:none;font-size:14px;border:1px solid rgba(255,255,255,.14);border-radius:4px;background:rgba(0,0,0,.35);cursor:pointer;transition:.2s}
+  .nav-btn:hover{color:#fff;border-color:rgba(245,235,210,.7);box-shadow:0 0 10px rgba(245,235,210,.24)}
+  .dropdown{display:none;position:absolute;left:0;top:100%;min-width:160px;margin-top:6px;background:#10141b;border:1px solid rgba(255,255,255,.16);border-radius:4px;z-index:999;overflow:hidden}
+  .dropdown a{display:block;padding:9px 12px;font-size:13px;color:#c7d3e0;text-decoration:none}
+  .dropdown a:hover{background:rgba(245,235,210,.14);color:#fff}
+  .nav-item:hover .dropdown,.nav-item:focus-within .dropdown{display:block}
+  main{max-width:860px;margin:0 auto;padding:36px 22px 80px;position:relative;z-index:2}
+  .back-link{display:inline-block;margin-bottom:16px;color:#f2e6cc;text-decoration:none;font-size:14px}
+  .back-link:hover{text-decoration:underline}
+  .profile-top{position:relative;display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding:24px;border:1px solid rgba(245,235,210,.45);background:rgba(22,20,16,.78);backdrop-filter:blur(8px);border-radius:12px;margin-bottom:24px;overflow:hidden;box-shadow:0 0 26px rgba(230,220,190,.14)}
+  .profile-img{width:150px;height:165px;flex:none;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12.5px;color:#efe8d8;border:1px solid rgba(245,235,210,.55);background:rgba(0,0,0,.45);border-radius:10px;overflow:hidden;z-index:1}
+  .profile-img img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+  .profile-head{flex:1;min-width:220px;z-index:1}
+  .profile-head h2{font-size:30px;color:#fff;margin-bottom:4px;letter-spacing:3px}
+  .profile-head .sub{color:#f2e6cc;font-size:14px;margin-bottom:10px;letter-spacing:1px}
+  .meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;font-size:13.8px;color:#e4dfd4;line-height:1.8}
+  .meta-grid span strong{color:#fff}
+  .block{position:relative;padding:22px 24px;margin-bottom:22px;border:1px solid rgba(245,235,210,.28);background:rgba(20,18,14,.68);backdrop-filter:blur(8px);border-radius:10px}
+  .block h3{font-size:18px;color:#f2e6cc;margin-bottom:12px;border-left:3px solid rgba(245,235,210,.85);padding-left:10px}
+  .block p{font-size:14.8px;line-height:2;color:#ebe6dc;text-indent:2em;margin-bottom:12px}
+  .awaken-block{border-color:rgba(245,235,210,.5);background:radial-gradient(circle at 85% 20%, rgba(240,232,210,.16), transparent 40%),rgba(14,13,10,.86);box-shadow:0 0 20px rgba(220,212,190,.14)}
+  .awaken-block h3{color:#faf2df;border-left-color:#ddd2b8}
+  .awaken-list{list-style:none;padding:0;margin:10px 0 0}
+  .awaken-list li{font-size:14.5px;line-height:1.95;color:#eeeae0;padding:6px 0 6px 18px;position:relative}
+  .awaken-list li::before{content:"✦";position:absolute;left:0;color:#ddd2b8;font-size:11px;top:10px}
+  .hidden-bg{position:relative;padding:24px 26px;margin-bottom:22px;border:1px dashed rgba(245,235,210,.5);background:rgba(10,9,7,.9);border-radius:10px;font-family:Consolas,"Courier New",monospace;font-size:14.5px;line-height:2;color:#efe8d8;overflow:hidden;box-shadow:inset 0 0 30px rgba(190,180,150,.16)}
+  .hidden-bg::before{content:"░▒▓ ░▒▓█ 魔界深渊力量不稳定 ░▒▓█ 魔界文字无法翻译 ░▒▓█";display:block;font-size:11px;color:rgba(245,235,210,.68);letter-spacing:1.8px;margin-bottom:12px;white-space:nowrap;overflow:hidden}
+  .hidden-bg::after{content:"░▒▓ ᛒᛖᛖᛚᛉᛖᛒᚢᛒ ✦ ᚷᛚᚢᛏᛏᛟᚾᛃ ✦ ᛋᚲᛟᛚᚨᚱ ✦ ᚢᚾᛏᚱᚨᚾᛋᛚᚨᛏᛖᛞ ░▒▓█";display:block;font-size:11.5px;color:rgba(240,232,210,.55);letter-spacing:2px;margin-top:14px;white-space:nowrap;overflow:hidden}
+  .feather-line{margin-top:12px;font-family:"Microsoft YaHei",sans-serif;font-size:13.5px;color:#e2dac8;text-indent:0;font-style:italic}
+  .audio-record{margin-top:14px;padding:12px 14px;border-left:3px solid rgba(245,235,210,.55);background:rgba(0,0,0,.28);border-radius:0 6px 6px 0;font-family:"Microsoft YaHei",sans-serif;font-style:normal;font-size:13.8px;line-height:1.9;color:#f2ead8}
+  .audio-record .label{display:block;font-size:12.5px;color:#cfc4aa;margin-bottom:4px}
+  footer{text-align:center;padding:24px 16px 40px;font-size:12px;color:#6f7f91;border-top:1px solid rgba(255,255,255,.08)}
+  @media(max-width:600px){.lang-box{position:static;text-align:right;margin-bottom:8px}.profile-top{padding:18px}.profile-img{width:120px;height:132px}.block,.hidden-bg{padding:18px 16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="lang-box">Language: <select><option>中文（简体）</option><option>English (Coming Soon)</option></select></div>
+  <h1>莫尔菲欧大陆<span>™</span></h1>
+</header>
+<nav>
+  <div class="nav-item"><a class="nav-btn" href="index.html">首页</a></div>
+  <div class="nav-item"><a class="nav-btn" href="news.html">官方新闻</a></div>
+  <div class="nav-item"><a class="nav-btn" href="studio.html">工作室</a></div>
+  <div class="nav-item"><span class="nav-btn">内容资料 ▾</span><div class="dropdown"><a href="characters.html">角色</a><a href="lore.html">背景</a><a href="settings.html">设定</a></div></div>
+  <div class="nav-item"><span class="nav-btn">官方漫画 ▾</span><div class="dropdown"><a href="comic-goldencage.html">《金色的牢笼》</a><a href="comic-motian.html">《魔天战争》</a></div></div>
+  <div class="nav-item"><a class="nav-btn" href="fanart.html">二创/粉丝同人集</a></div>
+</nav>
+<main>
+  <a class="back-link" href="demon.html">← 返回魔界</a>
+  <div class="profile-top">
+    <div class="profile-img">[ 别西卜立绘 .jpg ]</div>
+    <div class="profile-head">
+      <h2>别西卜</h2>
+      <div class="sub">Beelzebub ｜ 代号：无 ｜ 七大恶魔 / 暴食恶魔</div>
+      <div class="meta-grid">
+        <span><strong>年龄：</strong>？？？</span>
+        <span><strong>性别：</strong>男</span>
+        <span><strong>阵营：</strong>魔界 / 恶魔 / 七大恶魔 / 暴食恶魔</span>
+        <span><strong>种族：</strong>？？？</span>
+      </div>
+    </div>
+  </div>
+  <div class="block">
+    <h3>特征</h3>
+    <p>米白色的毛发。戴着一副半框学士眼镜。穿着快要到达脚踝的礼服。整个人上下展现出来的，完全是一副学者样子……</p>
+  </div>
+  <div class="block awaken-block">
+    <h3>特殊能力 · 魔王解放——食</h3>
+    <p>像机甲变身一样，全身被一层不明物质覆盖……别西卜是以<span style="color:#f5eedc;font-weight:bold;">米白色</span>为底，散发米白色光芒，与路西法的黝黑深紫、阿斯莫德的淡粉、玛门的淡金形成鲜明对比。</p>
+    <ul class="awaken-list">
+      <li>解放状态下，他的眼眸会变成白色为底、不再显示普通瞳孔；眼眶一圈与睫毛都会染上同系的米白色。</li>
+      <li>只有恶魔达到极度的饥饿/吞噬/解析执念顶点时，才能触发这个能力。</li>
+      <li>平日的学者姿态并不是他真实的样子，也不是真实的实力。</li>
+      <li>据说被“食”锁定的一切——无论是物质、能量还是概念——都会被强行拆解、吸收并纳入他的“研究记录”。</li>
+    </ul>
+  </div>
+  <div class="hidden-bg">
+    <div style="color:#f4eedf;text-indent:2em;">背景：</div>
+    <p style="text-indent:2em;margin-top:8px;">或许……</p>
+    <div class="feather-line" style="text-indent:0;margin-top:12px;color:#f0e8d6;">“咳咳…最好尊重一下个人隐私……虽然我知道一个暴食恶魔却是一个学者的样子，根本不符合逻辑，而且根本不可能……但这就是事实，有时候科学不一定就全部是真的……至少我打破了…………”</div>
+    <div class="audio-record">
+      <span class="label">疑似来自暴食恶魔亲口的旁人录音：</span>
+      “我只是掌管暴食这个席位，又不代表我真正就是暴食。”<br>
+      “这根本就不符合科学依据，这怎么可能？！”
+    </div>
+    <div class="feather-line" style="margin-top:10px;">（过多的内容由来自魔界深渊力量和不稳定的因素等等无法进行查看……甚至还有一些是魔界的文字，我们无法进行翻译………）</div>
+  </div>
+</main>
+<footer>© 2026 Morpheo Continent | A-Xing. All rights reserved.</footer>
+</body>
+</html>
