@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>利维坦 | 角色档案 · 莫尔菲欧大陆™</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei",sans-serif;color:#eaf4f8;min-height:100vh;position:relative;overflow-x:hidden;background:radial-gradient(circle at 50% 8%, rgba(40,140,210,.26), transparent 45%),radial-gradient(circle at 12% 88%, rgba(10,45,90,.38), transparent 45%),linear-gradient(135deg,#03070c 0%,#081522 55%,#0b1e2e 100%)}
+  body::before{content:"";position:fixed;left:-40px;bottom:-40px;width:420px;height:420px;opacity:.24;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z' fill='none' stroke='%236aa8c8' stroke-width='1.2'/%3E%3Cpath d='M28 64 L56 80 L56 112 L28 128 L0 112 L0 80 Z' fill='none' stroke='%236aa8c8' stroke-width='1.2'/%3E%3C/svg%3E")}
+  header{text-align:center;padding:34px 20px 12px;position:relative;z-index:2}
+  header h1{font-size:30px;letter-spacing:4px;color:#fff;text-shadow:0 0 14px rgba(70,170,230,.42)}
+  header h1 span{font-size:14px;vertical-align:super;opacity:.8}
+  .lang-box{position:absolute;right:22px;top:26px;font-size:12px;color:#b8cedc}
+  .lang-box select{margin-left:6px;background:#10141b;color:#d8e2ee;border:1px solid rgba(255,255,255,.18);border-radius:4px;padding:3px 6px;font-size:12px}
+  nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:18px 16px;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.02);position:relative;z-index:99;overflow:visible}
+  .nav-item{position:relative}
+  .nav-btn{display:inline-block;padding:8px 14px;color:#dce8f0;text-decoration:none;font-size:14px;border:1px solid rgba(255,255,255,.14);border-radius:4px;background:rgba(0,0,0,.35);cursor:pointer;transition:.2s}
+  .nav-btn:hover{color:#fff;border-color:rgba(90,180,240,.7);box-shadow:0 0 10px rgba(60,150,220,.28)}
+  .dropdown{display:none;position:absolute;left:0;top:100%;min-width:160px;margin-top:6px;background:#10141b;border:1px solid rgba(255,255,255,.16);border-radius:4px;z-index:999;overflow:hidden}
+  .dropdown a{display:block;padding:9px 12px;font-size:13px;color:#c7d3e0;text-decoration:none}
+  .dropdown a:hover{background:rgba(80,170,230,.16);color:#fff}
+  .nav-item:hover .dropdown,.nav-item:focus-within .dropdown{display:block}
+  main{max-width:860px;margin:0 auto;padding:36px 22px 80px;position:relative;z-index:2}
+  .back-link{display:inline-block;margin-bottom:16px;color:#9ad4ff;text-decoration:none;font-size:14px}
+  .back-link:hover{text-decoration:underline}
+  .profile-top{position:relative;display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding:24px;border:1px solid rgba(80,170,230,.48);background:rgba(8,20,34,.78);backdrop-filter:blur(8px);border-radius:12px;margin-bottom:24px;overflow:hidden;box-shadow:0 0 28px rgba(30,110,190,.22)}
+  .profile-img{width:150px;height:165px;flex:none;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12.5px;color:#c8e6f8;border:1px solid rgba(90,180,240,.55);background:rgba(0,0,0,.45);border-radius:10px;overflow:hidden;z-index:1}
+  .profile-img img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+  .profile-head{flex:1;min-width:220px;z-index:1}
+  .profile-head h2{font-size:30px;color:#fff;margin-bottom:4px;letter-spacing:3px}
+  .profile-head .sub{color:#9ad4ff;font-size:14px;margin-bottom:10px;letter-spacing:1px}
+  .meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;font-size:13.8px;color:#d6e4ee;line-height:1.8}
+  .meta-grid span strong{color:#fff}
+  .block{position:relative;padding:22px 24px;margin-bottom:22px;border:1px solid rgba(90,180,240,.28);background:rgba(8,20,34,.68);backdrop-filter:blur(8px);border-radius:10px}
+  .block h3{font-size:18px;color:#9ad4ff;margin-bottom:12px;border-left:3px solid rgba(90,180,240,.85);padding-left:10px}
+  .block p{font-size:14.8px;line-height:2;color:#e2edf5;text-indent:2em;margin-bottom:12px}
+  .awaken-block{border-color:rgba(90,180,240,.52);background:radial-gradient(circle at 85% 20%, rgba(30,120,210,.2), transparent 40%),rgba(5,12,22,.86);box-shadow:0 0 22px rgba(25,95,180,.18)}
+  .awaken-block h3{color:#b8e2ff;border-left-color:#4a9ee8}
+  .awaken-list{list-style:none;padding:0;margin:10px 0 0}
+  .awaken-list li{font-size:14.5px;line-height:1.95;color:#e4eef6;padding:6px 0 6px 18px;position:relative}
+  .awaken-list li::before{content:"🌊";position:absolute;left:0;color:#4a9ee8;font-size:11px;top:8px}
+  .quote-box{position:relative;padding:20px 22px;margin-bottom:22px;border:1px solid rgba(90,180,240,.45);background:rgba(8,20,34,.86);border-radius:10px;color:#dff0fc;font-size:15px;line-height:2.05}
+  .hidden-bg{position:relative;padding:24px 26px;margin-bottom:22px;border:1px dashed rgba(90,180,240,.5);background:rgba(5,10,18,.9);border-radius:10px;font-family:Consolas,"Courier New",monospace;font-size:14.5px;line-height:2;color:#d8eaf7;overflow:hidden;box-shadow:inset 0 0 32px rgba(30,100,180,.2)}
+  .hidden-bg::before{content:"░▒▓ ░▒▓█ 魔界深渊力量不稳定 ░▒▓█ 魔界文字无法翻译 ░▒▓█";display:block;font-size:11px;color:rgba(130,200,250,.7);letter-spacing:1.8px;margin-bottom:12px;white-space:nowrap;overflow:hidden}
+  .hidden-bg::after{content:"░▒▓ ᛚᛖᚡᛁᚨᛏᚺᚨᚾ ✦ ᚲᛖᚨᛚᛟᚢᛋᛃ ✦ ᚨᛒᛃᛋᛋ ✦ ᚢᚾᛏᚱᚨᚾᛋᛚᚨᛏᛖᛞ ░▒▓█";display:block;font-size:11.5px;color:rgba(150,210,250,.55);letter-spacing:2px;margin-top:14px;white-space:nowrap;overflow:hidden}
+  .feather-line{margin-top:12px;font-family:"Microsoft YaHei",sans-serif;font-size:13.5px;color:#c8dce8;text-indent:0;font-style:italic}
+  .fish-pond-note{margin-top:14px;padding:14px 16px;border-left:3px solid rgba(90,180,240,.55);background:rgba(0,0,0,.28);border-radius:0 6px 6px 0;font-family:"Microsoft YaHei",sans-serif;font-size:14px;line-height:1.95;color:#dfedf7}
+  footer{text-align:center;padding:24px 16px 40px;font-size:12px;color:#6f7f91;border-top:1px solid rgba(255,255,255,.08)}
+  @media(max-width:600px){.lang-box{position:static;text-align:right;margin-bottom:8px}.profile-top{padding:18px}.profile-img{width:120px;height:132px}.block,.hidden-bg{padding:18px 16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="lang-box">Language: <select><option>中文（简体）</option><option>English (Coming Soon)</option></select></div>
+  <h1>莫尔菲欧大陆<span>™</span></h1>
+</header>
+<nav>
+  <div class="nav-item"><a class="nav-btn" href="index.html">首页</a></div>
+  <div class="nav-item"><a class="nav-btn" href="news.html">官方新闻</a></div>
+  <div class="nav-item"><a class="nav-btn" href="studio.html">工作室</a></div>
+  <div class="nav-item"><span class="nav-btn">内容资料 ▾</span><div class="dropdown"><a href="characters.html">角色</a><a href="lore.html">背景</a><a href="settings.html">设定</a></div></div>
+  <div class="nav-item"><span class="nav-btn">官方漫画 ▾</span><div class="dropdown"><a href="comic-goldencage.html">《金色的牢笼》</a><a href="comic-motian.html">《魔天战争》</a></div></div>
+  <div class="nav-item"><a class="nav-btn" href="fanart.html">二创/粉丝同人集</a></div>
+</nav>
+<main>
+  <a class="back-link" href="demon.html">← 返回魔界</a>
+  <div class="profile-top">
+    <div class="profile-img">[ 利维坦立绘 .jpg ]</div>
+    <div class="profile-head">
+      <h2>利维坦</h2>
+      <div class="sub">Leviathan ｜ 代号：无 ｜ 七大恶魔 / 嫉妒恶魔</div>
+      <div class="meta-grid">
+        <span><strong>年龄：</strong>？？？</span>
+        <span><strong>性别：</strong>？？？</span>
+        <span><strong>阵营：</strong>魔界 / 恶魔 / 七大恶魔 / 嫉妒恶魔</span>
+        <span><strong>种族：</strong>？？？</span>
+      </div>
+    </div>
+  </div>
+  <div class="block">
+    <h3>特征</h3>
+    <p>蓝绿色的毛发。身着深青与深海蓝交织的流线型长袍与不对称披风，外层罩着半透明薄纱，下摆像海浪与水母触须般层叠拖曳；领口与腕间缀着暗银珊瑚纹和深海珍珠，胸前垂着一枚像凝固水滴/贝壳般的深海蓝宝石吊坠。</p>
+    <p>平时安静得像沉在海底，说话偶尔带着“咕噜咕噜…（冒泡声）”；可一旦动起来，衣摆便如同海啸暗流。</p>
+  </div>
+  <div class="block awaken-block">
+    <h3>特殊能力 · 魔王解放——嫉</h3>
+    <p>像机甲变身一样，全身被一层不明物质覆盖……利维坦是以<span style="color:#9ad4ff;font-weight:bold;">深蓝色 / 深海的深蓝色</span>为底，散发深海般幽冷的光芒，与前面六位大恶魔的色系形成鲜明对比。</p>
+    <ul class="awaken-list">
+      <li>解放状态下，祂的眼眸会变成白色为底、不再显示普通瞳孔；眼眶一圈与睫毛都会染上同系的深海深蓝色。</li>
+      <li>只有恶魔达到极度的嫉妒、执念、深海悲恸顶点时，才能触发这个能力。</li>
+      <li>平日的姿态并不是祂真实的样子，也不是真实的实力。</li>
+      <li>被“嫉”锁定的一切，会像被深海暗流吞没——风暴、巨浪、水压与天候都随祂的执念起伏。</li>
+    </ul>
+  </div>
+  <div class="quote-box">“咕噜咕噜…（冒泡声）唔姆……想了解我的过往和资料？我怕你也会因此成为下一任全新的嫉妒魔王……有时候嫉妒…或许不是‘嫉妒’”</div>
+  <div class="hidden-bg">
+    <div style="color:#dff0fc;text-indent:2em;">背景：</div>
+    <p style="text-indent:2em;margin-top:8px;">利维坦的曾经……</p>
+    <div class="feather-line">（据悉……我们所看到的利维坦的样子，并不是祂真正的样子……或者说，这只是她真实样子的一部分…………）</div>
+    <div class="fish-pond-note">
+      我们没想到……魔界居然也有鱼塘……而且还真能钓上来鱼……<br>
+      但有时候……也会把一些特别的东西钓上来…………比如利维坦……<br><br>
+      根据目击者（不愿透露姓名的钓鱼恶魔）描述：她不仅咬着鱼钩，被拉上来后还一脸意犹未尽，冒出泡泡问“还有吗”……<br>
+      建议：下次钓鱼前，先确认鱼塘里没有七大恶魔在泡澡或者觅食。
+    </div>
+    <div class="feather-line" style="margin-top:12px;">（依旧是魔界和深渊的力量阻挡了……）</div>
+  </div>
+</main>
+<footer>© 2026 Morpheo Continent | A-Xing. All rights reserved.</footer>
+</body>
+</html>
