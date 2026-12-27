@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>阿斯莫德 | 角色档案 · 莫尔菲欧大陆™</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei",sans-serif;color:#f7eaf0;min-height:100vh;position:relative;overflow-x:hidden;background:radial-gradient(circle at 50% 8%, rgba(255,150,200,.22), transparent 45%),radial-gradient(circle at 12% 88%, rgba(120,20,80,.28), transparent 45%),linear-gradient(135deg,#080307 0%,#120612 55%,#19081a 100%)}
+  body::before{content:"";position:fixed;left:-40px;bottom:-40px;width:420px;height:420px;opacity:.22;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z' fill='none' stroke='%23e68ab8' stroke-width='1.2'/%3E%3Cpath d='M28 64 L56 80 L56 112 L28 128 L0 112 L0 80 Z' fill='none' stroke='%23e68ab8' stroke-width='1.2'/%3E%3C/svg%3E")}
+  header{text-align:center;padding:34px 20px 12px;position:relative;z-index:2}
+  header h1{font-size:30px;letter-spacing:4px;color:#fff;text-shadow:0 0 14px rgba(255,150,200,.45)}
+  header h1 span{font-size:14px;vertical-align:super;opacity:.8}
+  .lang-box{position:absolute;right:22px;top:26px;font-size:12px;color:#d6b8c8}
+  .lang-box select{margin-left:6px;background:#10141b;color:#d8e2ee;border:1px solid rgba(255,255,255,.18);border-radius:4px;padding:3px 6px;font-size:12px}
+  nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:18px 16px;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.02);position:relative;z-index:99;overflow:visible}
+  .nav-item{position:relative}
+  .nav-btn{display:inline-block;padding:8px 14px;color:#ecd8e4;text-decoration:none;font-size:14px;border:1px solid rgba(255,255,255,.14);border-radius:4px;background:rgba(0,0,0,.35);cursor:pointer;transition:.2s}
+  .nav-btn:hover{color:#fff;border-color:rgba(255,160,205,.7);box-shadow:0 0 10px rgba(255,120,180,.3)}
+  .dropdown{display:none;position:absolute;left:0;top:100%;min-width:160px;margin-top:6px;background:#10141b;border:1px solid rgba(255,255,255,.16);border-radius:4px;z-index:999;overflow:hidden}
+  .dropdown a{display:block;padding:9px 12px;font-size:13px;color:#c7d3e0;text-decoration:none}
+  .dropdown a:hover{background:rgba(255,140,190,.16);color:#fff}
+  .nav-item:hover .dropdown,.nav-item:focus-within .dropdown{display:block}
+  main{max-width:860px;margin:0 auto;padding:36px 22px 80px;position:relative;z-index:2}
+  .back-link{display:inline-block;margin-bottom:16px;color:#ffb8d8;text-decoration:none;font-size:14px}
+  .back-link:hover{text-decoration:underline}
+  .profile-top{position:relative;display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding:24px;border:1px solid rgba(255,150,200,.48);background:rgba(28,10,26,.78);backdrop-filter:blur(8px);border-radius:12px;margin-bottom:24px;overflow:hidden;box-shadow:0 0 28px rgba(220,80,160,.22)}
+  .profile-img{width:150px;height:165px;flex:none;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12.5px;color:#ffd0e6;border:1px solid rgba(255,150,200,.58);background:rgba(0,0,0,.46);border-radius:10px;overflow:hidden;z-index:1}
+  .profile-img img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+  .profile-head{flex:1;min-width:220px;z-index:1}
+  .profile-head h2{font-size:30px;color:#fff;margin-bottom:4px;letter-spacing:3px}
+  .profile-head .sub{color:#ffb8d8;font-size:14px;margin-bottom:10px;letter-spacing:1px}
+  .form-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .form-tag{font-size:12.5px;color:#ffe4f1;padding:3px 12px;border:1px solid rgba(255,150,200,.5);border-radius:999px;background:rgba(255,120,180,.14)}
+  .meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;font-size:13.8px;color:#e8d4e0;line-height:1.8}
+  .meta-grid span strong{color:#fff}
+  .block{position:relative;padding:22px 24px;margin-bottom:22px;border:1px solid rgba(255,150,200,.3);background:rgba(26,10,24,.68);backdrop-filter:blur(8px);border-radius:10px}
+  .block h3{font-size:18px;color:#ffc4e0;margin-bottom:12px;border-left:3px solid rgba(255,150,200,.85);padding-left:10px}
+  .block p{font-size:14.8px;line-height:2;color:#eee0ea;text-indent:2em;margin-bottom:12px}
+  .awaken-block{border-color:rgba(255,160,210,.52);background:radial-gradient(circle at 85% 20%, rgba(255,120,190,.2), transparent 40%),rgba(18,6,16,.86);box-shadow:0 0 22px rgba(230,80,170,.18)}
+  .awaken-block h3{color:#ffd4ea;border-left-color:#ff96c8}
+  .awaken-list{list-style:none;padding:0;margin:10px 0 0}
+  .awaken-list li{font-size:14.5px;line-height:1.95;color:#f0e0ec;padding:6px 0 6px 18px;position:relative}
+  .awaken-list li::before{content:"♡";position:absolute;left:0;color:#ff96c8;font-size:12px;top:8px}
+  .tease-box{position:relative;padding:18px 22px;margin-bottom:10px;border:1px solid rgba(255,160,210,.55);background:radial-gradient(circle at 15% 30%, rgba(255,150,210,.15), transparent 40%),rgba(24,8,22,.88);border-radius:10px;color:#ffe0f0;font-size:15.5px;line-height:2;text-align:center;box-shadow:0 0 22px rgba(240,90,180,.18);text-shadow:0 0 10px rgba(255,150,210,.3)}
+  .tease-note{font-size:12.5px;color:#d9a8c6;text-align:center;margin-bottom:22px}
+  .hidden-bg{position:relative;padding:24px 26px;margin-bottom:22px;border:1px dashed rgba(255,160,210,.55);background:rgba(12,4,12,.9);border-radius:10px;font-family:Consolas,"Courier New",monospace;font-size:14.5px;line-height:2;color:#f0d0e4;overflow:hidden;box-shadow:inset 0 0 32px rgba(200,50,140,.22)}
+  .hidden-bg::before{content:"░▒▓ ░▒▓█ 魔界深渊力量不稳定 ░▒▓█ 魔界文字无法翻译 ░▒▓█";display:block;font-size:11px;color:rgba(255,160,210,.7);letter-spacing:1.8px;margin-bottom:12px;white-space:nowrap;overflow:hidden}
+  .hidden-bg::after{content:"░▒▓ ᚨᛋᛗᛟᛞᛖᚢᛋ ✦ ᛚᚢᛪᚢᚱᛁᚨ ✦ ᚢᚾᛏᚱᚨᚾᛋᛚᚨᛏᛖᛞ ░▒▓█";display:block;font-size:11.5px;color:rgba(255,190,225,.55);letter-spacing:2px;margin-top:14px;white-space:nowrap;overflow:hidden}
+  .feather-line{margin-top:12px;font-family:"Microsoft YaHei",sans-serif;font-size:13.5px;color:#e6c6d8;text-indent:0;font-style:italic}
+  footer{text-align:center;padding:24px 16px 40px;font-size:12px;color:#6f7f91;border-top:1px solid rgba(255,255,255,.08)}
+  @media(max-width:600px){.lang-box{position:static;text-align:right;margin-bottom:8px}.profile-top{padding:18px}.profile-img{width:120px;height:132px}.block,.hidden-bg{padding:18px 16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="lang-box">Language: <select><option>中文（简体）</option><option>English (Coming Soon)</option></select></div>
+  <h1>莫尔菲欧大陆<span>™</span></h1>
+</header>
+<nav>
+  <div class="nav-item"><a class="nav-btn" href="index.html">首页</a></div>
+  <div class="nav-item"><a class="nav-btn" href="news.html">官方新闻</a></div>
+  <div class="nav-item"><a class="nav-btn" href="studio.html">工作室</a></div>
+  <div class="nav-item"><span class="nav-btn">内容资料 ▾</span><div class="dropdown"><a href="characters.html">角色</a><a href="lore.html">背景</a><a href="settings.html">设定</a></div></div>
+  <div class="nav-item"><span class="nav-btn">官方漫画 ▾</span><div class="dropdown"><a href="comic-goldencage.html">《金色的牢笼》</a><a href="comic-motian.html">《魔天战争》</a></div></div>
+  <div class="nav-item"><a class="nav-btn" href="fanart.html">二创/粉丝同人集</a></div>
+</nav>
+<main>
+  <a class="back-link" href="demon.html">← 返回魔界</a>
+  <div class="profile-top">
+    <div class="profile-img">[ 阿斯莫德 / 阿斯蒙蒂斯立绘 .jpg ]</div>
+    <div class="profile-head">
+      <h2>阿斯莫德</h2>
+      <div class="sub">Asmodeus ｜ 代号：无 ｜ 七大魔王 / 色欲恶魔 / 堕落天使</div>
+      <div class="form-tags"><span class="form-tag">男性形象：阿斯蒙蒂斯</span><span class="form-tag">女性形象：阿斯莫德（最常见）</span></div>
+      <div class="meta-grid">
+        <span><strong>年龄：</strong>？？？</span>
+        <span><strong>阵营：</strong>魔界 / 堕落天使 / 七大魔王 / 色欲恶魔</span>
+        <span><strong>种族：</strong>？？？</span>
+      </div>
+    </div>
+  </div>
+  <div class="tease-box">“哎呀呀～小可爱～♡就这么心急，想看看姐姐的信息吗？可是人家目前只对一个人开放哟～♡”</div>
+  <div class="tease-note">※ 该“唯一开放对象”已被魔界深渊权限加密，当前不可读取。</div>
+  <div class="block"><h3>特征</h3><p>？？？</p></div>
+  <div class="block awaken-block">
+    <h3>特殊能力 · 魔王解放——欲</h3>
+    <p>像机甲变身一样，全身被一层不明物质覆盖……阿斯莫德是以<span style="color:#ffb8da;font-weight:bold;">淡粉色</span>为底，散发淡粉色光芒，与路西法的黝黑深紫形成鲜明对比。</p>
+    <ul class="awaken-list">
+      <li>解放状态下，祂的眼眸会变成淡粉与白色交织的底色，不再显示普通瞳孔；眼眶一圈与睫毛都会染上同系的淡粉色。</li>
+      <li>只有恶魔达到极度的欲望/执念/魅惑顶点时，才能触发这个能力。</li>
+      <li>平日的姿态并不是祂真实的样子，也不是真实的实力。</li>
+      <li>据说被“欲”锁定的人，会在不知不觉间被拉入祂的节奏……但解放时间过长，也会被深渊欲望反噬。</li>
+    </ul>
+  </div>
+  <div class="hidden-bg">
+    <div style="color:#ffe4f2;text-indent:2em;">背景：</div>
+    <p style="text-indent:2em;margin-top:8px;">她…或者应该是祂……祂曾经………</p>
+    <div class="feather-line">（过多的内容由来自魔界深渊力量和不稳定的因素等等无法进行查看……甚至还有一些是魔界的文字，我们无法进行翻译………）</div>
+  </div>
+</main>
+<footer>© 2026 Morpheo Continent | A-Xing. All rights reserved.</footer>
+</body>
+</html>
