@@ -78,11 +78,15 @@
     text-align: center; font-size: 13px; color: #8ea3b8; margin: -8px 0 18px;
   }
 
-  /* 官方公告卡片 */
   .letter-card {
     padding: 24px 22px; border: 1px solid rgba(140,190,255,0.25);
     background: rgba(140,190,255,0.035); border-radius: 10px;
     line-height: 2; font-size: 15px; color: #dce5ef;
+    margin-bottom: 18px;
+  }
+  .letter-card.highlight-card {
+    border-color: rgba(255,220,130,0.42);
+    background: rgba(255,220,130,0.045);
   }
   .letter-card .date-tag {
     display: inline-block; font-size: 12px; color: #9fc7ff;
@@ -90,11 +94,21 @@
     background: rgba(140,190,255,0.08);
     padding: 2px 10px; border-radius: 999px; margin-bottom: 14px;
   }
+  .letter-card.highlight-card .date-tag {
+    color: #ffe49e;
+    border-color: rgba(255,220,130,0.45);
+    background: rgba(255,220,130,0.1);
+  }
   .letter-card p { text-indent: 2em; margin-bottom: 12px; }
+  .letter-card code {
+    font-family: Consolas, monospace;
+    background: rgba(0,0,0,0.35);
+    padding: 1px 6px; border-radius: 4px;
+    color: #9fc7ff; font-size: 13.5px;
+  }
   .letter-sign { text-align: right; margin-top: 22px; color: #fff; line-height: 1.8; }
   .letter-sign span { font-size: 13px; color: #8ea3b8; }
 
-  /* 更新日志卡片 */
   .log-card {
     padding: 22px 24px; margin-top: 18px;
     border-left: 3px solid rgba(140,190,255,0.55);
@@ -183,9 +197,21 @@
     <p>欢迎来到莫尔菲欧大陆官方新闻与公告栏</p>
   </div>
 
-  <!-- 官方公告区：放大事、寄语、里程碑 -->
+  <!-- 官方公告区 -->
   <h2 class="section-title">官方公告</h2>
   <p class="section-sub">重大消息、企划声明与创刊寄语</p>
+
+  <div class="letter-card highlight-card">
+    <div class="date-tag">2026年12月24日 · 国际版进度说明</div>
+    <p>您好！！！感谢每一位关注莫尔菲欧大陆、并在等待 English Version 的访客！！！</p>
+    <p>我们注意到了——已经有人在不断点开语言菜单，查看 <code>English (Coming Soon)</code> 的状态了。</p>
+    <p>目前，英文版（以及后续的日文版）正在筹备中。莫尔菲欧工作室将逐步把核心页面、设定资料与角色档案整理翻译；由于创作者目前仍要兼顾高中学业与大陆更新，正式发布时间暂未确定，但 English Version 绝不会咕。</p>
+    <p>感谢你的耐心等待与支持——这依然是对我们最大的肯定！！！</p>
+    <div class="letter-sign">
+      —— 阿幸<br>
+      <span>2026年12月24日</span>
+    </div>
+  </div>
 
   <div class="letter-card">
     <div class="date-tag">2026年12月18日 · 创刊寄语</div>
@@ -197,9 +223,18 @@
     </div>
   </div>
 
-  <!-- 网页更新日志区：专属记录网站更新 -->
+  <!-- 网页更新日志区 -->
   <h2 class="section-title">网页更新日志</h2>
   <p class="section-sub">莫尔菲欧大陆官网自身的版本更新记录</p>
+
+  <div class="log-card">
+    <div class="news-meta">
+      <span class="date-tag">2026年12月24日</span>
+      <span class="tag-new">公告</span>
+    </div>
+    <h3>新增《国际版（English Version）进度说明》</h3>
+    <p>官方公告栏新增关于 English Version / 日文版筹备进度的说明；语言下拉菜单中的 <code>English (Coming Soon)</code> 仍作为国际版筹备入口保留，待核心页面完成翻译后正式启用跳转。</p>
+  </div>
 
   <div class="log-card">
     <div class="news-meta">
@@ -210,13 +245,13 @@
     <p>莫尔菲欧大陆官网已完成第一阶段全面扩建，原本的单页介绍已升级为完整的世界观资料门户：</p>
     <ul>
       <li><strong>角色资料库：</strong>正式开放「莫尔菲欧大陆 → 三大家（兵家 / 法家 / 鬼家）」以及「海外其他大陆 → 克鲁斯大陆 → 暗袭组织」层级。</li>
-      <li><strong>角色档案入驻：</strong>雅威（天平 / 鬼家家长）、梅尔·拉德（博士 / 302创始人）、枫（302第2执行官）、阿幸（代号：黎 / 黎明组织第6执行官）、桉祁（大小姐 / 暗袭组织第16执行官）等档案已上线，并包含剧透折叠区。</li>
+      <li><strong>角色档案入驻：</strong>雅威、梅尔·拉德、枫、阿幸（黎）、桉祁等档案上线，并包含剧透折叠区；魔界七大恶魔、天界天使、混沌阵营锁定档案也陆续接入。</li>
       <li><strong>背景资料库：</strong>《混沌创世录》与《魔天战争》完整编年史已接入。</li>
-      <li><strong>莫尔菲欧工作室：</strong>正式成员与编外成员（太宜、果果、煎蛋）头像及档案已更新。</li>
-      <li><strong>官方漫画：</strong>《金色的牢笼》与《魔天战争》入口页及纯文字版正式上线，图文漫画版正在绘制筹备中。</li>
+      <li><strong>莫尔菲欧工作室：</strong>正式成员与编外成员头像及档案持续更新。</li>
+      <li><strong>官方漫画：</strong>《金色的牢笼》与《魔天战争》入口页及纯文字版正式上线。</li>
     </ul>
     <div class="preview-box">
-      <strong>下阶段预告：</strong>图文漫画绘制、更多海外大陆与组织档案、角色专属立绘，以及《魔天战争》更完整的事件分支资料。
+      <strong>下阶段预告：</strong>图文漫画绘制、更多海外大陆与组织档案、角色专属立绘、英/日文国际版筹备。
     </div>
   </div>
 
@@ -225,7 +260,7 @@
       <span class="date-tag">2026年12月18日</span>
     </div>
     <h3>莫尔菲欧大陆官网初版上线</h3>
-    <p>初版网站搭建完成，包含首页、官方新闻、工作室页面，并在左下角加入了专属蜂巢纹理与深色科技背景。后续逐步开放角色资料库、背景设定、官方漫画与粉丝二创区。</p>
+    <p>初版网站搭建完成，包含首页、官方新闻、工作室页面，并在左下角加入了专属蜂巢纹理与深色科技背景。</p>
   </div>
 </main>
 
