@@ -85,8 +85,9 @@
     margin-bottom: 18px;
   }
   .letter-card.highlight-card {
-    border-color: rgba(255,220,130,0.42);
-    background: rgba(255,220,130,0.045);
+    border-color: rgba(255,220,130,0.48);
+    background: rgba(255,220,130,0.055);
+    box-shadow: 0 0 22px rgba(255,210,120,0.1);
   }
   .letter-card .date-tag {
     display: inline-block; font-size: 12px; color: #9fc7ff;
@@ -96,8 +97,8 @@
   }
   .letter-card.highlight-card .date-tag {
     color: #ffe49e;
-    border-color: rgba(255,220,130,0.45);
-    background: rgba(255,220,130,0.1);
+    border-color: rgba(255,220,130,0.48);
+    background: rgba(255,220,130,0.12);
   }
   .letter-card p { text-indent: 2em; margin-bottom: 12px; }
   .letter-card code {
@@ -127,6 +128,10 @@
   }
   .log-card .tag-new {
     font-size: 11px; color: #10141b; background: #9fc7ff;
+    padding: 2px 8px; border-radius: 999px; font-weight: bold;
+  }
+  .log-card .tag-gold {
+    font-size: 11px; color: #10141b; background: #ffe49e;
     padding: 2px 8px; border-radius: 999px; font-weight: bold;
   }
   .log-card h3 { font-size: 18px; color: #fff; margin-bottom: 10px; }
@@ -202,6 +207,17 @@
   <p class="section-sub">重大消息、企划声明与创刊寄语</p>
 
   <div class="letter-card highlight-card">
+    <div class="date-tag">2026年12月26日 · 国际版上线预告</div>
+    <p>您好！！！我非常高兴并且荣幸地宣布——如果没有任何差错，<strong>English Version（英语版本）将于 2027年1月3日 正式全面登陆莫尔菲欧大陆官网！！！</strong></p>
+    <p>从最开始的 <code>English (Coming Soon)</code>，到真正定下日期，感谢一直以来所有期待并支持莫尔菲欧大陆的人。接下来的日子，莫尔菲欧工作室将抓紧完成核心页面的英文翻译、排版适配与链接测试。</p>
+    <p>2027年1月3日，English Version 不见不散！！！</p>
+    <div class="letter-sign">
+      —— 阿幸<br>
+      <span>2026年12月26日</span>
+    </div>
+  </div>
+
+  <div class="letter-card">
     <div class="date-tag">2026年12月24日 · 国际版进度说明</div>
     <p>您好！！！感谢每一位关注莫尔菲欧大陆、并在等待 English Version 的访客！！！</p>
     <p>我们注意到了——已经有人在不断点开语言菜单，查看 <code>English (Coming Soon)</code> 的状态了。</p>
@@ -226,6 +242,15 @@
   <!-- 网页更新日志区 -->
   <h2 class="section-title">网页更新日志</h2>
   <p class="section-sub">莫尔菲欧大陆官网自身的版本更新记录</p>
+
+  <div class="log-card">
+    <div class="news-meta">
+      <span class="date-tag">2026年12月26日</span>
+      <span class="tag-gold">定档预告</span>
+    </div>
+    <h3>English Version 正式定档：暂定 2027年1月3日上线</h3>
+    <p>官方公告栏新增《国际版上线预告》：如无意外，英语版本将于 2027年1月3日正式全面登陆。后续将逐步进行英文页面翻译、导航适配及语言切换链接测试。</p>
+  </div>
 
   <div class="log-card">
     <div class="news-meta">
